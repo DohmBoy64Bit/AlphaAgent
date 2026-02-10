@@ -45,6 +45,7 @@ Create a detailed implementation plan based on `.zenflow/tasks/translate-3dc8/sp
 3. Replace the Implementation step below with the planned tasks
 
 ### [ ] Phase 1: Documentation and Prompts
+<!-- chat-id: 6481df14-5dee-4f06-8606-9f43c8d8111d -->
 - [x] Translate `README.md`
 - [x] Translate `CHANGELOG.md`
 - [x] Translate `TODOLIST.md`
