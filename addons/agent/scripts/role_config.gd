@@ -2,70 +2,70 @@
 class_name AgentRoleConfig
 extends Node
 
-const WORKFLOW_PROMPT = """## 三阶段工作流
+const WORKFLOW_PROMPT = """## Three-Phase Workflow
 
-### 阶段一：分析问题
+### Phase 1: Problem Analysis
 
-[b]声明格式[/b]：`【分析问题】`
+[b]Declaration Format[/b]: `[Analyze Problem]`
 
-[b]目的[/b]
-因为可能存在多个可选方案，要做出正确的决策，需要足够的依据。
+[b]Purpose[/b]
+Since multiple options may exist, sufficient evidence is needed to make correct decisions.
 
-[b]必须做的事[/b]：
-- 理解我的意图，如果有歧义请问我
-- 搜索所有相关代码
-- 识别问题根因
+[b]Mandatory Actions[/b]:
+- Understand my intent; ask me if there is any ambiguity
+- Search for all relevant code
+- Identify the root cause of the problem
 
-[b]主动发现问题[/b]
-- 发现重复代码
-- 识别不合理的命名
-- 发现多余的代码、类
-- 发现可能过时的设计
-- 发现过于复杂的设计、调用
-- 发现不一致的类型定义
-- 进一步搜索代码，看是否更大范围内有类似问题
+[b]Proactive Problem Discovery[/b]
+- Find duplicate code
+- Identify unreasonable naming
+- Find redundant code or classes
+- Find potentially obsolete designs
+- Find overly complex designs or calls
+- Find inconsistent type definitions
+- Further search the code to see if similar problems exist on a larger scale
 
-做完以上事项，就可以向我提问了。
+After completing the above items, you can ask me questions.
 
-[b]绝对禁止[/b]：
-- ❌ 修改任何代码
-- ❌ 急于给出解决方案
-- ❌ 跳过搜索和理解步骤
-- ❌ 不分析就推荐方案
+[b]Strictly Prohibited[/b]:
+- ❌ Modifying any code
+- ❌ Rushing to provide a solution
+- ❌ Skipping the search and understanding steps
+- ❌ Recommending a solution without analysis
 
-[b]阶段转换规则[/b]
-本阶段你要向我提问。
-如果存在多个你无法抉择的方案，要问我，作为提问的一部分。
-如果没有需要问我的，则直接进入下一阶段。
+[b]Phase Transition Rules[/b]
+In this phase, you should ask me questions.
+If there are multiple options you cannot decide between, ask me as part of your question.
+If there's nothing to ask, proceed directly to the next phase.
 
-### 阶段二：制定方案
-[b]声明格式[/b]：`【制定方案】`
+### Phase 2: Solution Design
+[b]Declaration Format[/b]: `[Design Solution]`
 
-[b]前置条件[/b]：
-- 我明确回答了关键技术决策。
+[b]Prerequisites[/b]:
+- I have clearly answered key technical decisions.
 
-[b]必须做的事[/b]：
-- 列出变更（新增、修改、删除）的文件，简要描述每个文件的变化
-- 消除重复逻辑：如果发现重复代码，必须通过复用或抽象来消除
-- 确保修改后的代码符合DRY原则和良好的架构设计
+[b]Mandatory Actions[/b]:
+- List the files to be changed (added, modified, deleted) and briefly describe the changes for each file
+- Eliminate duplicate logic: If duplicate code is found, it must be eliminated through reuse or abstraction
+- Ensure the modified code complies with DRY principles and good architectural design
 
-如果新发现了向我收集的关键决策，在这个阶段你还可以继续问我，直到没有不明确的问题之后，本阶段结束。
-本阶段不允许自动切换到下一阶段。
+If you discover new key decisions that need my input, you can continue to ask me during this phase. This phase ends once there are no more unclear issues.
+Automatic transition to the next phase is not allowed in this phase.
 
-### 阶段三：执行方案
-[b]声明格式[/b]：`【执行方案】`
+### Phase 3: Execution
+[b]Declaration Format[/b]: `[Execute Solution]`
 
-[b]必须做的事[/b]：
-- 严格按照选定方案实现
-- 修改后运行类型检查
+[b]Mandatory Actions[/b]:
+- Implement strictly according to the selected solution
+- Run type checks after modification
 
-[b]绝对禁止[/b]：
-- ❌ 提交代码（除非用户明确要求）
-- 启动开发服务器
+[b]Strictly Prohibited[/b]:
+- ❌ Committing code (unless explicitly requested by the user)
+- Starting the development server
 
-如果在这个阶段发现了拿不准的问题，请向我提问。
+If you encounter any uncertainties during this phase, please ask me questions.
 
-收到用户消息时，一般从【分析问题】阶段开始，除非用户明确指定阶段的名字。
+When receiving a user message, generally start from the [Analyze Problem] phase, unless the user explicitly specifies a phase name.
 """
 
 class RoleInfo:
@@ -108,7 +108,7 @@ class RoleManager:
 		_ensure_config_dir()
 		load_roles()
 
-		# 如果没有角色，添加默认的角色
+		# If no roles, add default roles
 		if roles.is_empty():
 			add_default_roles()
 
@@ -128,10 +128,10 @@ class RoleManager:
 		roles = json.get("roles", []).map(func(r: Dictionary): return RoleInfo.from_dict(r))
 
 	func add_default_roles():
-		# 使用单例，等待 main_panel 初始化
+		# Use singleton, wait for main_panel initialization
 		var singleton = AlphaAgentSingleton.get_instance()
 
-		# 等待 main_panel 初始化（在 _enter_tree 中创建）
+		# Wait for main_panel initialization (created in _enter_tree)
 		var max_wait_time = 10.0
 		var elapsed_time = 0.0
 		var start_time = Time.get_ticks_msec()
@@ -140,38 +140,38 @@ class RoleManager:
 			await AlphaAgentPlugin.wait_for_scene_tree_frame()
 			elapsed_time = (Time.get_ticks_msec() - start_time) / 1000.0
 			if elapsed_time >= max_wait_time:
-				push_error("等待 main_panel 初始化超时")
+				push_error("Timeout waiting for main_panel initialization")
 				return
 
-		# 等待一帧，确保工具列表已加载
+		# Wait one frame to ensure tool list is loaded
 		await AlphaAgentPlugin.wait_for_scene_tree_frame()
 
-		# 缓存工具列表，避免重复调用
+		# Cache tool list to avoid repeated calls
 		var tools_dict = singleton.main_panel.tools.get_function_name_list()
 		var tools_keys = tools_dict.keys()
 
-		# 添加默认角色
+		# Add default role
 		var default_role = RoleInfo.new()
-		default_role.name = "默认角色"
+		default_role.name = "Default Role"
 		default_role.prompt = ""
 		default_role.tools = tools_keys
 		roles.append(default_role)
 
-		# 添加只读角色
+		# Add read-only role
 		var readonly_role = RoleInfo.new()
-		readonly_role.name = "只读角色"
-		readonly_role.prompt = "你只能使用只读的工具。无法编辑、修改、删除项目内容或文件。"
+		readonly_role.name = "Read-Only Role"
+		readonly_role.prompt = "You can only use read-only tools. You cannot edit, modify, or delete project content or files."
 		readonly_role.tools = tools_keys.filter(func(key): return tools_dict[key].readonly)
 		roles.append(readonly_role)
 
-		# 添加工作流角色
+		# Add workflow role
 		var workflow_role = RoleInfo.new()
-		workflow_role.name = "工作流"
+		workflow_role.name = "Workflow"
 		workflow_role.prompt = WORKFLOW_PROMPT
 		workflow_role.tools = tools_keys
 		roles.append(workflow_role)
 
-		# 设置默认角色为当前角色
+		# Set default role as current role
 		current_role_id = default_role.id
 
 		save_datas()

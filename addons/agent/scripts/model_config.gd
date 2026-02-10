@@ -2,14 +2,14 @@
 class_name ModelConfig
 extends RefCounted
 
-## 模型配置管理类，用于管理多个AI模型的配置
+## Model configuration management class, used to manage configurations for multiple AI models
 
 class SupplierInfo:
 	var id: String = ""
 	var name: String = ""
 	var base_url: String = ""
 	var api_key: String = ""
-	var provider: String = "openai"  # 提供商类型: openai, deepseek, ollama
+	var provider: String = "openai"  # Provider type: openai, deepseek, ollama
 	var models: Array = []
 
 	func _init(s_id: String = "", s_name: String = "", s_api_base: String = "",
@@ -43,16 +43,16 @@ class SupplierInfo:
 		info.models = data.models.map(func(m: Dictionary): return ModelInfo.from_dict(m))
 		return info
 
-## 单个模型的配置信息
+## Configuration information for a single model
 class ModelInfo:
-	var id: String = ""  # 唯一标识符
-	var name: String = ""  # 显示名称
-	var model_name: String = ""  # 模型名称（如: gpt-4, deepseek-chat）
-	var supports_thinking: bool = false  # 是否支持深度思考
-	var supports_tools: bool = true  # 是否支持工具调用
-	var max_tokens: int = 8192  # 最大token数
-	var active: bool = false  # 是否激活
-	var supplier_id: String = ""  # 所属供应商ID
+	var id: String = ""  # Unique identifier
+	var name: String = ""  # Display name
+	var model_name: String = ""  # Model name (e.g., gpt-4, deepseek-chat)
+	var supports_thinking: bool = false  # Whether deep thinking is supported
+	var supports_tools: bool = true  # Whether tool calls are supported
+	var max_tokens: int = 8192  # Maximum number of tokens
+	var active: bool = false  # Whether it's active
+	var supplier_id: String = ""  # ID of the corresponding supplier
 
 	func _init(p_id: String = "", p_name: String= "", p_model_name: String = "", p_active: bool = true):
 		id = p_id if p_id != "" else _generate_id()
@@ -87,7 +87,7 @@ class ModelInfo:
 		info.supplier_id = data.get("supplier_id", "")
 		return info
 
-## 模型配置管理器
+## Model configuration manager
 class ModelManager:
 	var suppliers: Array[SupplierInfo] = []
 	var current_supplier_id: String = ""
@@ -99,7 +99,7 @@ class ModelManager:
 		_ensure_config_dir()
 		load_models()
 
-		# 如果没有模型，添加默认的DeepSeek模型
+		# If no models, add default DeepSeek models
 		if suppliers.is_empty():
 			add_default_suppliers()
 
@@ -113,7 +113,7 @@ class ModelManager:
 		save_datas()
 
 	func add_default_suppliers():
-		# 添加默认DeepSeek供应商
+		# Add default DeepSeek supplier
 		var deepseek_supplier = SupplierInfo.new()
 		deepseek_supplier.name = "DeepSeek"
 		deepseek_supplier.base_url = "https://api.deepseek.com"
@@ -144,7 +144,7 @@ class ModelManager:
 		current_supplier_id = deepseek_supplier.id
 		current_model_id = reasoner_model.id
 
-		# 添加默认MoonShot供应商
+		# Add default MoonShot supplier
 		var moonshot_supplier = SupplierInfo.new()
 		moonshot_supplier.name = "MoonShot"
 		moonshot_supplier.base_url = "https://api.moonshot.cn"
@@ -192,9 +192,9 @@ class ModelManager:
 		kimi_k2_thinking_turbo_model.supplier_id = moonshot_supplier.id
 		moonshot_supplier.models.append(kimi_k2_thinking_turbo_model)
 
-		# 添加默认硅基流动供应商
+		# Add default SiliconFlow supplier
 		var siliconflow_supplier = SupplierInfo.new()
-		siliconflow_supplier.name = "硅基流动"
+		siliconflow_supplier.name = "SiliconFlow"
 		siliconflow_supplier.base_url = "https://api.siliconflow.cn"
 		siliconflow_supplier.api_key = ""
 		siliconflow_supplier.provider = "openai"
@@ -220,7 +220,7 @@ class ModelManager:
 		qwen_next_80b_a3b_thinking.supplier_id = siliconflow_supplier.id
 		siliconflow_supplier.models.append(qwen_next_80b_a3b_thinking)
 
-		# 添加默认OpenRouter供应商
+		# Add default OpenRouter supplier
 		var openrouter_supplier = SupplierInfo.new()
 		openrouter_supplier.name = "Open Router"
 		openrouter_supplier.base_url = "https://openrouter.ai/api"
@@ -238,7 +238,7 @@ class ModelManager:
 		claude_sonnet_4_5.supplier_id = openrouter_supplier.id
 		openrouter_supplier.models.append(claude_sonnet_4_5)
 
-		# 添加默认OpenAI供应商
+		# Add default OpenAI supplier
 		var openai_supplier = SupplierInfo.new()
 		openai_supplier.name = "OPEN AI"
 		openai_supplier.base_url = "https://api.openai.com"
@@ -246,7 +246,7 @@ class ModelManager:
 		openai_supplier.provider = "openai"
 		suppliers.append(openai_supplier)
 
-		# 添加默认硅基流动供应商
+		# Add default Ollama supplier
 		var ollama_supplier = SupplierInfo.new()
 		ollama_supplier.name = "Ollama"
 		ollama_supplier.base_url = "http://localhost:11434"
@@ -305,7 +305,7 @@ class ModelManager:
 			for model in current_supplier_info.models:
 				if model.id == current_model_id:
 					return model
-		# 如果没有找到当前模型，返回第一个
+		# If current model is not found, return the first one
 		else:
 			current_supplier_id = suppliers[0].id
 			current_model_id = suppliers[0].models[0].id
@@ -345,7 +345,7 @@ class ModelManager:
 			var model = supplier.models[i]
 			if model.id == model_id:
 				supplier.models.remove_at(i)
-				# 如果删除的是当前模型，切换到第一个
+				# If the deleted model is the current one, switch to the first one
 				if current_model_id == model_id and not supplier.models.is_empty():
 					current_model_id = supplier.models[0].id
 				save_datas()

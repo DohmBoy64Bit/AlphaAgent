@@ -53,11 +53,12 @@ Create a detailed implementation plan based on `.zenflow/tasks/translate-3dc8/sp
 - [x] Translate `addons/agent/prompt/system_zh.md`
 - [x] Translate `addons/agent/config.tres`
 
-### [ ] Phase 2: Core Configuration and Tools
-- [ ] Translate `addons/agent/plugin.cfg`
-- [ ] Translate `addons/agent/scripts/role_config.gd`
-- [ ] Translate `addons/agent/scripts/model_config.gd`
-- [ ] Translate `addons/agent/tools/tools.gd`
+### [x] Phase 2: Core Configuration and Tools
+<!-- chat-id: 83e92b8a-4e9a-4a03-9d3a-6959f7c9080d -->
+- [x] Translate `addons/agent/plugin.cfg`
+- [x] Translate `addons/agent/scripts/role_config.gd`
+- [x] Translate `addons/agent/scripts/model_config.gd`
+- [x] Translate `addons/agent/tools/tools.gd`
 
 ### [ ] Phase 3: UI and Scenes
 - [ ] Translate `addons/agent/ui/main_panel.tscn` and `addons/agent/ui/main_panel.gd`

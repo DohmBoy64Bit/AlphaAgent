@@ -2,11 +2,11 @@
 class_name AgentTools
 extends Node
 
-@export_tool_button("测试") var test_action = test
+@export_tool_button("Test") var test_action = test
 
 var thread: Thread = null
 
-# 只读工具列表
+# Read-only tools list
 var readonly_tools_list: Array[String] = [
 	"get_project_info",
 	"get_editor_info",
@@ -33,107 +33,107 @@ func test():
 	#var process_id = OS.create_instance(["--headless", "--script", "res://game.gd"])
 	pass
 
-# 获取工具名称列表
+# Get function name list
 func get_function_name_list():
 	return {
 		"update_plan_list": {
 			"readonly": false,
 			"group": "Agent",
-			"description": "用于管理Agent的计划列表"
+			"description": "Used to manage the Agent's plan list"
 		},
 		"get_project_info": {
 			"readonly": true,
-			"group": "查询操作",
-			"description": "获取当前的引擎信息和项目配置信息。"
+			"group": "Query Operations",
+			"description": "Get current engine information and project configuration information."
 		},
 		"get_editor_info": {
 			"readonly": true,
-			"group": "查询操作",
-			"description": "获取当前编辑器相关信息。"
+			"group": "Query Operations",
+			"description": "Get current editor related information."
 		},
 		"get_project_file_list": {
 			"readonly": true,
-			"group": "查询操作",
-			"description": "获取当前项目中文件以及其UID列表。"
+			"group": "Query Operations",
+			"description": "Get a list of files and their UIDs in the current project."
 		},
 		"get_class_doc": {
 			"readonly": true,
-			"group": "查询操作",
-			"description": "获取Godot原生类的文档信息。"
+			"group": "Query Operations",
+			"description": "Get documentation information for Godot native classes."
 		},
 		"get_image_info": {
 			"readonly": true,
-			"group": "查询操作",
-			"description": "获取图片文件信息。"
+			"group": "Query Operations",
+			"description": "Get image file information."
 		},
 		"get_tileset_info": {
 			"readonly": true,
-			"group": "查询操作",
-			"description": "获取TileSet信息。"
+			"group": "Query Operations",
+			"description": "Get TileSet information."
 		},
 		"read_file": {
 			"readonly": true,
-			"group": "文件操作",
-			"description": "读取文件内容。"
+			"group": "File Operations",
+			"description": "Read file content."
 		},
 		"create_folder": {
 			"readonly": false,
-			"group": "文件操作",
-			"description": "创建文件夹。"
+			"group": "File Operations",
+			"description": "Create a folder."
 		},
 		"write_file": {
 			"readonly": false,
-			"group": "文件操作",
-			"description": "全量替换写入文件内容。"
+			"group": "File Operations",
+			"description": "Full replacement write of file content."
 		},
 		"add_script_to_scene": {
 			"readonly": false,
-			"group": "场景操作",
-			"description": "将脚本加载到节点上。"
+			"group": "Scene Operations",
+			"description": "Load a script onto a node."
 		},
 		"sep_script_to_scene": {
 			"readonly": false,
-			"group": "场景操作",
-			"description": "将节点上的脚本分离。"
+			"group": "Scene Operations",
+			"description": "Detach a script from a node."
 		},
 		"check_script_error": {
 			"readonly": true,
-			"group": "调试操作",
-			"description": "检查脚本中的语法错误。"
+			"group": "Debug Operations",
+			"description": "Check for syntax errors in the script."
 		},
 		"open_resource": {
 			"readonly": false,
-			"group": "编辑器操作",
-			"description": "使用编辑器打开资源文件。"
+			"group": "Editor Operations",
+			"description": "Open a resource file using the editor."
 		},
 		"update_script_file_content": {
 			"readonly": false,
-			"group": "编辑器操作",
-			"description": "调用编辑器接口更新脚本文件的内容。"
+			"group": "Editor Operations",
+			"description": "Call the editor interface to update the content of a script file."
 		},
 		"update_scene_node_property": {
 			"readonly": false,
-			"group": "编辑器操作",
-			"description": "调用编辑器接口设置场景中的节点的属性。"
+			"group": "Editor Operations",
+			"description": "Call the editor interface to set a node's property in the scene."
 		},
 		"set_resource_property": {
 			"readonly": false,
-			"group": "编辑器操作",
-			"description": "调用编辑器接口设置资源属性。"
+			"group": "Editor Operations",
+			"description": "Call the editor interface to set resource properties."
 		},
 		"set_singleton": {
 			"readonly": false,
-			"group": "编辑器操作",
-			"description": "调用编辑器接口设置自动加载脚本或场景。"
+			"group": "Editor Operations",
+			"description": "Call the editor interface to set an autoload script or scene."
 		},
 		"execute_command": {
 			"readonly": false,
-			"group": "命令行操作",
-			"description": "执行命令行命令。"
+			"group": "Command Line Operations",
+			"description": "Execute command line commands."
 		},
 	}
 
-# 获取只读工具列表
+# Get read-only tools list
 func get_readonly_tools_list() -> Array[Dictionary]:
 	var tool_list: Array[Dictionary] = []
 	for tool in get_tools_list():
@@ -141,39 +141,39 @@ func get_readonly_tools_list() -> Array[Dictionary]:
 			tool_list.push_back(tool)
 	return tool_list
 
-# 获取筛选后的工具列表
+# Get filtered tools list
 func get_filtered_tools_list(filter_list: Array) -> Array[Dictionary]:
 	return get_tools_list().filter(func(tool: Dictionary) -> bool:
 		return filter_list.has(tool.function.name)
 	)
 
-# 获取工具列表
+# Get tools list
 func get_tools_list() -> Array[Dictionary]:
 	return [
-#region 生成相关
+#region Generation Related
 		# update_plan_list
 		{
 			"type": "function",
 			"function": {
 				"name": "update_plan_list",
-				"description": "对于用户给出的复杂的任务，可以拆分成多段执行的，需要使用本工具对任务拆分成若干个阶段。还可以更新当前已有的阶段任务状态。",
+				"description": "For complex tasks given by the user, they can be split into multiple execution stages. This tool is needed to divide the task into several stages. It can also update the status of existing stage tasks.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"tasks": {
 							"type": "array",
-							"description": "拆分后的阶段任务项，数量在5到10个之间。按照执行顺序排序。**注意**:列表中应只有一个任务为active状态。",
+							"description": "Split stage tasks, the number should be between 5 and 10. Sorted by execution order. **Note**: Only one task in the list should be in 'active' status.",
 							"items": {
 								"type": "object",
 								"properties": {
 									"name": {
 										"type": "string",
-										"description": "要执行的阶段任务名称。",
+										"description": "Name of the stage task to execute.",
 									},
 									"state": {
 										"type": "string",
 										"enum": ["plan", "active", "finish"],
-										"description": "该阶段的当前状态。"
+										"description": "Current status of the stage."
 									}
 								},
 								"required": ["name", "state"]
@@ -186,13 +186,13 @@ func get_tools_list() -> Array[Dictionary]:
 		},
 
 #endregion
-#region 查询
+#region Query
 		# get_project_info
 		{
 			"type": "function",
 			"function": {
 				"name": "get_project_info",
-				"description": "获取当前的Godot引擎信息。包含Godot版本，CPU型号、CPU 架构、内存信息、显卡信息、设备型号、当前系统时间等，还有当前项目的一些信息，例如项目名称、项目版本、项目描述、项目运行主场景、游戏运行窗口信息、全局的物理信息、全局的渲染设置、主题信息等。还有自动加载和输入映射，需要从project.godot中读取。",
+				"description": "Get current Godot engine information. Includes Godot version, CPU model, CPU architecture, memory info, graphics card info, device model, current system time, etc., as well as some project information, such as project name, project version, project description, main scene, game window info, global physics info, global rendering settings, theme info, etc. Also autoloads and input mappings, which need to be read from project.godot.",
 				"parameters": {
 					"type": "object",
 					"properties": {},
@@ -205,7 +205,7 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "get_editor_info",
-				"description": "获取当前编辑器打开的场景信息和编辑器中打开和编辑的脚本相关信息。",
+				"description": "Get information about currently open scenes in the editor and information related to scripts being opened and edited in the editor.",
 				"parameters": {
 					"type": "object",
 					"properties": {},
@@ -218,17 +218,17 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "get_project_file_list",
-				"description": "获取当前项目中所有文件以及其UID列表。**限制**：部分项目文件会很多，非用户明确说明，不要全量读取目录列表。",
+				"description": "Get all files and their UID list in the current project. **Restriction**: Some projects have many files; unless explicitly stated by the user, do not read the full directory list.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"start_path": {
 							"type": "string",
-							"description": "可以指定读取的目录，必须是以res://开头的绝对路径。只会返回这个目录下的文件和目录",
+							"description": "Can specify the directory to read, must be an absolute path starting with res://. Only files and directories under this directory will be returned.",
 						},
 						"interation": {
 							"type": "number",
-							"description": "迭代的次数，只有start_path参数有值时才会生效。如果为1，就只会查询一层文件和目录。默认为-1，会查询全部层级。",
+							"description": "Number of iterations, only effective when start_path has a value. If it's 1, it will only query one level of files and directories. Default is -1, which queries all levels.",
 						}
 					},
 					"required": []
@@ -240,25 +240,25 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "get_class_doc",
-				"description": "获得Godot原生的类的文档，文档中包含这个类的属性、方法以及参数和返回值、信号、枚举常量、父类、派生类等信息。直接查询为请求信息的列表。可以单独查询某些数据。**注意**：默认情况应尽量查询部分信息。除非对这个类没有了解。**限制**：只能查询Godot的原生类。如果是用户自定义的类，应读取文件内容分析。",
+				"description": "Get documentation for Godot native classes. Documentation contains properties, methods, parameters, return values, signals, enum constants, parent class, derived classes, etc. Direct query returns a list of requested information. Specific data can be queried individually. **Note**: By default, try to query partial information unless you have no knowledge of this class. **Restriction**: Only Godot native classes can be queried. If it is a user-defined class, file content should be read for analysis.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"class_name": {
 							"type": "string",
-							"description": "需要查询的类名",
+							"description": "Class name to query",
 						},
 						"signals": {
 							"type": "array",
-							"description": "需要查询的信号名列表",
+							"description": "List of signal names to query",
 						},
 						"properties": {
 							"type": "array",
-							"description": "需要查询的属性名列表",
+							"description": "List of property names to query",
 						},
 						"enums": {
 							"type": "array",
-							"description": "需要查询的枚举列表",
+							"description": "List of enums to query",
 						}
 					},
 					"required": ["class_name"]
@@ -270,13 +270,13 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "get_image_info",
-				"description": "获取图片文件信息，可以获得图片的格式、大小、uid等信息",
+				"description": "Get image file information, can obtain image format, size, UID, etc.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"image_path": {
 							"type": "string",
-							"description": "需要读取的图片文件目录，必须是以res://开头的绝对路径。",
+							"description": "Directory of the image file to read, must be an absolute path starting with res://.",
 						},
 					},
 					"required": ["image_path"]
@@ -288,17 +288,17 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "get_tileset_info",
-				"description": "获取TileSet的所有信息，包括纹理原点、调色、Z索引、Y排序原点、地形、概率、物理、导航、自定义数据和光照遮挡等。",
+				"description": "Get all information for TileSet, including texture origin, modulation, Z-index, Y-sort origin, terrain, probability, physics, navigation, custom data, and light occlusion.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"scene_path": {
 							"type": "string",
-							"description": "想获取的TileSet所在的场景路径，必须是以res://开头的路径。",
+							"description": "Scene path where the TileSet is located, must be a path starting with res://.",
 						},
 						"tile_map_path": {
 							"type": "string",
-							"description": "想获取的TileSet被挂载在的TileMapLayer节点在场景树中的路径。从场景的根节点开始，用“/”分隔。",
+							"description": "Path in the scene tree to the TileMapLayer node where the TileSet is attached. Starting from the scene's root node, separated by '/'.",
 						},
 					},
 					"required": ["scene_path","tile_map_path"]
@@ -306,27 +306,27 @@ func get_tools_list() -> Array[Dictionary]:
 			}
 		},
 #endregion
-#region 文件操作
+#region File Operations
 		# read_file
 		{
 			"type": "function",
 			"function": {
 				"name": "read_file",
-				"description": "读取文件内容。可以指定读取的开始行号和结束行号，默认是1和-1，表示读取到文件末尾。**限制**：此工具最多会读取500行文件内容。返回内容中包含总行数和开始行号和结束行号。",
+				"description": "Read file content. Can specify start and end line numbers. Default is 1 and -1, meaning read to the end of the file. **Restriction**: This tool reads up to 500 lines of file content. The returned content includes total line count, start line number, and end line number.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"path": {
 							"type": "string",
-							"description": "需要读取的文件目录，必须是以res://开头的绝对路径。",
+							"description": "File directory to read, must be an absolute path starting with res://.",
 						},
 						"start": {
 							"type": "integer",
-							"description": "需要读取的文件的开始行号，默认是1。",
+							"description": "Start line number of the file to read, default is 1.",
 						},
 						"end": {
 							"type": "integer",
-							"description": "需要读取的文件的结束行号，默认是-1，表示读取到文件末尾。**注意**：返回时不会返回结束行号的内容。",
+							"description": "End line number of the file to read, default is -1, meaning read to the end of the file. **Note**: Content of the end line number will not be returned.",
 						}
 					},
 					"required": ["path", "start", "end"]
@@ -338,13 +338,13 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "create_folder",
-				"description": "创建文件夹。在给定的目录下创建一个指定称的空的文件夹。如果不给名称就叫新建文件夹，有重复的就后缀写上（数字）。**限制**：每次创建的文件夹应存在上级文件夹。",
+				"description": "Create a folder. Create an empty folder with a specified name in the given directory. If no name is provided, it's called 'New Folder'; if there's a duplicate, a suffix (number) is added. **Restriction**: Each created folder should have a parent folder.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"path": {
 							"type": "string",
-							"description": "需要写入的文件目录，必须是以res://开头的绝对路径。",
+							"description": "File directory to write, must be an absolute path starting with res://.",
 						}
 					},
 					"required": ["path"]
@@ -356,18 +356,18 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "write_file",
-				#"description": "写入文件内容。文件格式应为资源文件(.tres)或者脚本文件(.gd)、Godot着色器(.gdshader)、场景文件(.tscn)、文本文件(.txt或.md)、CSV文件(.csv)，当明确提及创建或修改文件时再调用该工具",
-				"description": "全量替换写入文件内容。文件格式应为资源文件(.tres)、Godot着色器(.gdshader)、文本文件(.txt或.md)、CSV文件(.csv)，当明确提及创建或修改文件时再调用该工具。**限制**：不应使用本工具修改脚本和场景文件。",
+				#"description": "Write file content. File format should be resource file (.tres) or script file (.gd), Godot shader (.gdshader), scene file (.tscn), text file (.txt or .md), CSV file (.csv). Call this tool when creation or modification is clearly mentioned.",
+				"description": "Full replacement write of file content. File format should be resource file (.tres), Godot shader (.gdshader), text file (.txt or .md), CSV file (.csv). Call this tool when creation or modification is clearly mentioned. **Restriction**: This tool should not be used to modify scripts and scene files.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"path": {
 							"type": "string",
-							"description": "需要写入的文件目录，必须是以res://开头的绝对路径。",
+							"description": "File directory to write, must be an absolute path starting with res://.",
 						},
 						"content": {
 							"type": "string",
-							"description": "需要写入的文件内容。以\n换行的字符串。"
+							"description": "File content to write. String with \n for new lines."
 						}
 					},
 					"required": ["path", "content"]
@@ -375,23 +375,23 @@ func get_tools_list() -> Array[Dictionary]:
 			}
 		},
 #endregion
-#region 场景操作
+#region Scene Operations
 		# add_script_to_scene
 		{
 			"type": "function",
 			"function": {
 				"name": "add_script_to_scene",
-				"description": "将一个脚本加载到节点上，如果需要为节点挂载脚本，应优先使用本工具",
+				"description": "Load a script onto a node. If you need to attach a script to a node, this tool should be preferred.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"scene_path": {
 							"type": "string",
-							"description": "需要写入的文件目录，必须是以res://开头的绝对路径。",
+							"description": "File directory to write, must be an absolute path starting with res://.",
 						},
 						"script_path": {
 							"type": "string",
-							"description": "需要写入的文件目录，必须是以res://开头的绝对路径。",
+							"description": "File directory to write, must be an absolute path starting with res://.",
 						}
 					},
 					"required": ["scene_path","script_path"]
@@ -403,13 +403,13 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "sep_script_to_scene",
-				"description": "将一个节点上的脚本分离，如果需要为节点分离脚本，应优先使用本工具",
+				"description": "Detach a script from a node. If you need to detach a script from a node, this tool should be preferred.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"scene_path": {
 							"type": "string",
-							"description": "需要写入的文件目录，必须是以res://开头的绝对路径。",
+							"description": "File directory to write, must be an absolute path starting with res://.",
 						},
 					},
 					"required": ["scene_path"]
@@ -417,19 +417,19 @@ func get_tools_list() -> Array[Dictionary]:
 			}
 		},
 #endregion
-#region 调试
+#region Debug
 		# check_script_error
 		{
 			"type": "function",
 			"function": {
 				"name": "check_script_error",
-				"description": "使用Godot脚本引擎检查脚本中的语法错误，只能检查gd脚本。**依赖**：需要检查的脚本文件必须存在。",
+				"description": "Use the Godot script engine to check for syntax errors in the script, only gd scripts can be checked. **Dependency**: The script file to be checked must exist.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"path": {
 							"type": "string",
-							"description": "需要检查的脚本路径，必须是以res://开头的绝对路径。",
+							"description": "Script path to be checked, must be an absolute path starting with res://.",
 						},
 					},
 					"required": ["name"]
@@ -437,32 +437,32 @@ func get_tools_list() -> Array[Dictionary]:
 			}
 		},
 #endregion
-#region 编辑器操作
+#region Editor Operations
 		# open_resource
 		{
 			"type": "function",
 			"function": {
 				"name": "open_resource",
-				"description": "使用Godot编辑器立刻打开或切换到对应资源，资源应是场景文件（.tscn）或脚本文件（.gd）。**依赖**：需要打开的场景或资源文件必须存在。",
+				"description": "Immediately open or switch to the corresponding resource using the Godot editor. Resources should be scene files (.tscn) or script files (.gd). **Dependency**: The scene or resource file to be opened must exist.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"path": {
 							"type": "string",
-							"description": "需要打开的资源路径，必须是以res://开头的绝对路径。",
+							"description": "Resource path to be opened, must be an absolute path starting with res://.",
 						},
 						"type": {
 							"type": "string",
 							"enum": ["scene", "script"],
-							"description": "打开的类型",
+							"description": "Type of open",
 						},
 						"line": {
 							"type": "number",
-							"description": "如果打开的是脚本，可以指定行号， 默认是-1",
+							"description": "If a script is opened, you can specify a line number, default is -1",
 						},
 						"column": {
 							"type": "number",
-							"description": "如果打开的是脚本，可以指定列号，默认是0",
+							"description": "If a script is opened, you can specify a column number, default is 0",
 						},
 					},
 					"required": ["name", "type"]
@@ -474,25 +474,25 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "update_script_file_content",
-				"description": "直接调用编辑器接口更新脚本文件的内容。根据行号和删除的行数量，在对应行删除若干行然后插入内容。如果不删除，则会在对应行**之前**添加内容。可以使用本工具添加、删除、替换文件中的行内容。文件内容是以转义字符回车换行的字符串。**注意**：尽量不要以全文的方式修改，而是指定最小需要修改的行号来修改内容。可以多次调用本工具。**限制**：代码修改后行号会发生变化，必须在调用后使用read_file读取修改结果。**依赖**：需要打开的脚本文件必须存在。",
+				"description": "Directly call the editor interface to update the content of a script file. Based on the line number and the number of deleted lines, delete several lines at the corresponding line and then insert content. If not deleting, content will be added **before** the corresponding line. This tool can be used to add, delete, or replace line content in a file. File content is a string with escaped characters for returns and newlines. **Note**: Try not to modify the entire text, but rather specify the minimum line numbers that need modification to change the content. This tool can be called multiple times. **Restriction**: Line numbers will change after code modification; read_file must be used after the call to read the modification results. **Dependency**: The script file to be opened must exist.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"script_path": {
 							"type": "string",
-							"description": "需要打开的资源路径，必须是以res://开头的绝对路径。**依赖**：需要打开的脚本文件必须存在。",
+							"description": "Resource path to be opened, must be an absolute path starting with res://. **Dependency**: The script file to be opened must exist.",
 						},
 						"content": {
 							"type": "string",
-							"description": "需要写入的文件内容。多行内容应以转义字符回车分割，代码缩进应以转义制表符分割。**示例**：正确内容：\ttest line\n\ttest line 2，错误内容：\\ttest line\\n\\ttest line 2",
+							"description": "File content to be written. Multiline content should be separated by escaped carriage returns, and code indentation should be separated by escaped tabs. **Example**: Correct content: \\ttest line\\n\\ttest line 2, Incorrect content: \\\\ttest line\\\\n\\\\ttest line 2",
 						},
 						"line": {
 							"type": "number",
-							"description": "可以指定行号，从1开始，默认是1。",
+							"description": "Can specify a line number, starting from 1, default is 1.",
 						},
 						"delete_line_count": {
 							"type": "number",
-							"description": "需要删除的行的数量，默认是0，为0表示不删除。",
+							"description": "Number of lines to delete, default is 0, meaning no deletion.",
 						}
 					},
 					"required": ["script_path", "content", "line", "delete_line_count"]
@@ -504,25 +504,25 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "update_scene_node_property",
-				"description": "调用编辑器接口，设置某个场景内的某个节点的某个属性为某个值，可设置的值的类型参照Godot官方文档中Variant.Type枚举值对应类型。",
+				"description": "Call the editor interface to set a certain property of a certain node in a certain scene to a certain value. For types of values that can be set, refer to the corresponding types of the Variant.Type enum values in the official Godot documentation.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"scene_path": {
 							"type": "string",
-							"description": "需要打开的场景路径，必须是以res://开头的路径。",
+							"description": "Scene path to be opened, must be a path starting with res://.",
 						},
 						"node_path": {
 							"type": "string",
-							"description": "想修改的节点在场景树中的路径。从场景的根节点开始，用“/”分隔。",
+							"description": "Path in the scene tree to the node to be modified. Starting from the scene's root node, separated by '/'.",
 						},
 						"property_name": {
 							"type": "string",
-							"description": "想设置的属性的名称。",
+							"description": "Name of the property to be set.",
 						},
 						"property_value": {
 							"type": "string",
-							"description": "想设置的属性的值，该字符串需要能用str_to_var方法还原对应Variant类型值",
+							"description": "Value of the property to be set, this string needs to be able to restore the corresponding Variant type value using the str_to_var method",
 						}
 					},
 					"required": ["scene_path", "node_path", "property_name", "property_value"]
@@ -534,29 +534,29 @@ func get_tools_list() -> Array[Dictionary]:
 			"type": "function",
 			"function": {
 				"name": "set_resource_property",
-				"description": "写入资源文件，并将其引用为某个场景内的某个节点的某个属性。",
+				"description": "Write to a resource file and reference it as a certain property of a certain node in a certain scene.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"scene_path": {
 							"type": "string",
-							"description": "需要打开的场景路径，必须是以res://开头的路径。",
+							"description": "Scene path to be opened, must be a path starting with res://.",
 						},
 						"node_path": {
 							"type": "string",
-							"description": "想修改的节点在场景树中的路径。从场景的根节点开始，用“/”分隔。",
+							"description": "Path in the scene tree to the node to be modified. Starting from the scene's root node, separated by '/'.",
 						},
 						"property_path": {
 							"type": "string",
-							"description": "想设置的属性的路径，注意对于shader文件等可能会嵌套在其他资源内的属性，这个路径应该为material/shader，即格式为‘节点属性/资源属性/.../目标属性’",
+							"description": "Path to the property to be set. Note that for properties like shader files that may be nested within other resources, this path should be material/shader, i.e., in the format 'node property/resource property/.../target property'",
 						},
 						"resource_path": {
 							"type": "string",
-							"description": "需要写入的文件目录，必须是以res://开头的绝对路径。",
+							"description": "File directory to write, must be an absolute path starting with res://.",
 						},
 						"content": {
 							"type": "string",
-							"description": "需要写入的文件内容",
+							"description": "File content to be written",
 						}
 					},
 					"required": ["scene_path", "node_path", "property_path", "resource_path", "content"]
@@ -564,23 +564,23 @@ func get_tools_list() -> Array[Dictionary]:
 			}
 		},
 #endregion
-#region 配置
+#region Configuration
 		# set_singleton
 		{
 			"type": "function",
 			"function": {
 				"name": "set_singleton",
-				"description": "设置或删除项目自动加载脚本或场景",
+				"description": "Set or delete project autoload scripts or scenes",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"name": {
 							"type": "string",
-							"description": "需要设置的自动加载名称，需要以大驼峰的方式命名。一般可以和脚本或场景文件同名。**依赖**：设置的自动加载脚本或场景文件必须存在。且不能和已有的自动加载名称重复。",
+							"description": "Autoload name to set, should be named in PascalCase. Generally can be the same name as the script or scene file. **Dependency**: The autoload script or scene file to be set must exist and cannot duplicate an existing autoload name.",
 						},
 						"path": {
 							"type": "string",
-							"description": "需要设置为自动加载的脚本或场景路径，必须是以res://开头的绝对路径。如果为空时则会删除该自动加载。**依赖**：设置的自动加载脚本或场景文件必须存在。",
+							"description": "Script or scene path to be set as autoload, must be an absolute path starting with res://. If empty, the autoload will be deleted. **Dependency**: The autoload script or scene file to be set must exist.",
 						},
 					},
 					"required": ["name"]
@@ -589,23 +589,23 @@ func get_tools_list() -> Array[Dictionary]:
 		},
 #endregion
 
-#region 命令行工具
+#region Command Line Tool
 		# execute_command
 		{
 			"type": "function",
 			"function": {
 				"name": "execute_command",
-				"description": "创建一个独立于 Godot 运行的命令行工具，该工具运行在项目目录下。调用本工具需要提醒用户，以防止造成无法预料的后果。**限制**：需要预先知道当前的系统。windows中使用的是cmd命令。linux中使用的是bash命令。不要出现当前系统下没有的命令。",
+				"description": "Create a command line tool that runs independently of Godot, which runs in the project directory. Calling this tool requires reminding the user to prevent unforeseen consequences. **Restriction**: Need to know the current system beforehand. Windows uses cmd commands. Linux uses bash commands. Do not use commands that do not exist in the current system.",
 				"parameters": {
 					"type": "object",
 					"properties": {
 						"command": {
 							"type": "string",
-							"description": "需要执行的命令名称，不需要指定bash或者cmd，可以直接输入命令名称。",
+							"description": "Name of the command to execute, no need to specify bash or cmd, you can directly enter the command name.",
 						},
 						"args": {
 							"type": "array",
-							"description": "需要执行的命令的参数，会按给定顺序执行。不需要/c或者-Command参数。",
+							"description": "Arguments for the command to be executed, which will be executed in the given order. No need for /c or -Command parameters.",
 						}
 					},
 					"required": ["command", "args"]
@@ -615,18 +615,18 @@ func get_tools_list() -> Array[Dictionary]:
 #endregion
 	]
 
-# 使用工具
+# Use tool
 func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 	var result = {}
 	match tool_call.function.name:
 		"get_project_info":
 			result = {
 				"engine": {
-					# 引擎信息
+					# Engine info
 					"engine_version": Engine.get_version_info(),
 				},
 				"system": {
-					# 系统以及硬件信息
+					# System and hardware info
 					"cpu_info": OS.get_processor_name(),
 					"architecture_name": Engine.get_architecture_name(),
 					"memory_info": OS.get_memory_info(),
@@ -686,7 +686,7 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 						current_opend_script = file_path
 			result = {
 				"editor": {
-					# 当前编辑器信息
+					# Current editor info
 					"opened_scenes": EditorInterface.get_open_scenes(),
 					"current_edited_scene": EditorInterface.get_edited_scene_root().get_scene_file_path(),
 					"current_scene_root_node": EditorInterface.get_edited_scene_root(),
@@ -742,7 +742,7 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 								})
 						file_name = dir.get_next()
 				else:
-					print("尝试访问路径时出错。")
+					print("Error occurred while trying to access path.")
 			result = {
 				"list": file_list
 			}
@@ -787,22 +787,22 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 
 		"create_folder":
 			var json = JSON.parse_string(tool_call.function.arguments)
-			if not json == null and json.has("path"): # 如果有路径就执行
+			if not json == null and json.has("path"): # Execute if path exists
 				var path = json.path
 				var has_folder = DirAccess.dir_exists_absolute(path)
 				if has_folder:
 					result = {
-						"error":"文件夹已存在，无需创建"
+						"error":"Folder already exists, no need to create"
 					}
 				else:
 					var error = DirAccess.make_dir_absolute(path)
 					if error == OK:
 						result = {
-							"success":"文件创建成功"
+							"success":"Folder created successfully"
 						}
 					else:
 						result = {
-							"error":"文件夹创建失败，%s" % error_string(error)
+							"error":"Folder creation failed, %s" % error_string(error)
 						}
 				EditorInterface.get_resource_filesystem().scan()
 		"get_class_doc":
@@ -849,7 +849,7 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 						}
 				else:
 					result = {
-						"error": "%s 类不存在" % cname
+						"error": "%s class does not exist" % cname
 					}
 		"add_script_to_scene":
 			var json = JSON.parse_string(tool_call.function.arguments)
@@ -879,23 +879,23 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 							}
 							if scene_class == script_class:
 								is_same_class = true
-								result["success"] = "脚本加载成功"
+								result["success"] = "Script loaded successfully"
 							else:
-								result["error"] = "场景节点类型与脚本继承类型不符"
+								result["error"] = "Scene node type does not match script inheritance type"
 						else:
-							result["error"] = "文件非场景节点和脚本的关系"
+							result["error"] = "File is not a relationship between scene node and script"
 					else:
 						result = {
-							"error":"该场景节点已挂载脚本"
+							"error":"This scene node already has a script attached"
 						}
 				else:
 					if not has_scene_file:
 						result = {
-							"error":"场景文件不存在，询问是否需要新建该场景"
+							"error":"Scene file does not exist, ask if a new scene should be created"
 						}
 					if not has_script_file:
 						result = {
-							"error":"脚本文件不存在，询问是否需要新建该脚本"
+							"error":"Script file does not exist, ask if a new script should be created"
 						}
 				EditorInterface.get_resource_filesystem().scan()
 		"sep_script_to_scene":
@@ -911,12 +911,12 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 						scene_file.set_script(null)
 					else:
 						result = {
-							"error":"场景文件并未挂在脚本"
+							"error":"Scene file does not have a script attached"
 						}
 				else:
 					if not has_scene_file:
 						result = {
-							"error":"场景文件不存在，询问是否需要新建该场景"
+							"error":"Scene file does not exist, ask if a new scene should be created"
 						}
 
 				EditorInterface.get_resource_filesystem().scan()
@@ -966,7 +966,7 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 					result = get_tileset_info(node.tile_set)
 				else:
 					result = {
-						"error": "没有找到对应TileMapLayer节点"
+						"error": "No corresponding TileMapLayer node found"
 					}
 
 		"set_singleton":
@@ -980,14 +980,14 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 					result = {
 						"name": singleton_name,
 						"path": singleton_path,
-						"success": "添加自动加载成功"
+						"success": "Autoload added successfully"
 					}
 				else:
 					var singleton = AlphaAgentSingleton.get_instance()
 					singleton.remove_autoload_singleton(singleton_name)
 					result = {
 						"name": singleton_name,
-						"success": "删除自动加载成功"
+						"success": "Autoload deleted successfully"
 					}
 		"check_script_error":
 			var json = JSON.parse_string(tool_call.function.arguments)
@@ -1018,7 +1018,7 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 					"scene":
 						EditorInterface.open_scene_from_path(path)
 						result = {
-							"success": "打开成功"
+							"success": "Opened successfully"
 						}
 					"script":
 						var resource = load(path)
@@ -1026,11 +1026,11 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 						var column = json.get('column', 0)
 						EditorInterface.edit_script(resource, line, column)
 						result = {
-							"success": "打开成功"
+							"success": "Opened successfully"
 						}
 					_:
 						result = {
-							"error": "错误的type类型"
+							"error": "Invalid type"
 						}
 		"update_script_file_content":
 			var json = JSON.parse_string(tool_call.function.arguments)
@@ -1061,7 +1061,7 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 
 				result = {
 					#"file_content": editor.text,
-					"success": "更新成功，使用read_file工具查看结果。"
+					"success": "Updated successfully, use read_file tool to view results."
 				}
 		"update_scene_node_property":
 			var json = JSON.parse_string(tool_call.function.arguments)
@@ -1069,11 +1069,11 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 			if not json == null and json.has("scene_path") and json.has("node_path") and json.has("property_name") and json.has("property_value"):
 				if update_scene_node_property(json.scene_path, json.node_path, json.property_name, json.property_value):
 					result = {
-					"success": "属性更新成功"
+					"success": "Property updated successfully"
 					}
 				else:
 					result = {
-					"error":"操作失败"
+					"error":"Operation failed"
 					}
 		"set_resource_property":
 			var json = JSON.parse_string(tool_call.function.arguments)
@@ -1082,15 +1082,15 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 				if write_file(json.resource_path, json.content):
 					if set_resource_property(json.resource_path, json.scene_path, json.node_path, json.property_path):
 						result = {
-						"success": "更新成功"
+						"success": "Updated successfully"
 						}
 					else:
 						result = {
-						"error": "资源挂载失败"
+						"error": "Resource attachment failed"
 						}
 				else:
 					result = {
-					"error": "资源写入失败"
+					"error": "Resource writing failed"
 					}
 
 		"execute_command":
@@ -1101,37 +1101,37 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 				thread = Thread.new()
 				thread.start(execute_command.bind(json.command, json.args))
 				while not thread.is_started():
-					# 等待线程启动
+					# Wait for thread to start
 					await get_tree().process_frame
 
 				get_tree().create_timer(30.0).timeout.connect(func():
-					#print("计时结束")
+					#print("Timer finished")
 					#print(thread)
 					if thread and thread.is_alive():
 						is_timeout = true
 						thread = Thread.new()
 					)
 				while thread.is_alive():
-					# 等待线程结束
+					# Wait for thread to end
 					#print("thread alive")
 					await get_tree().process_frame
 				#print(is_timeout)
 				if is_timeout or !thread.is_started():
 					result = {
-							"error": "命令行执行因超时停止"
+							"error": "Command execution stopped due to timeout"
 						}
 					#thread.free()
 					thread = null
 				else:
-					# 获取结果并释放线程
+					# Get result and release thread
 					var command_result = thread.wait_to_finish()
-					# 清除数据，防止内存泄漏
+					# Clear data to prevent memory leaks
 					thread = null
 					# print("command_result: ", command_result)
 
 					result = command_result
 
-		#本工具目前具有较大不确定性，暂不提供调用
+		# This tool currently has great uncertainty and is not provided for calling for now
 		"editor_script_feature":
 			var json = JSON.parse_string(tool_call.function.arguments)
 
@@ -1139,15 +1139,15 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 				if write_file(json.path, json.content):
 					if run_editor_script(json.path):
 						result = {
-							"success": "已运行EditorScript:" + json.path
+							"success": "EditorScript running: " + json.path
 						}
 					else:
 						result = {
-							"error": "运行EditorScript失败:" + json.path
+							"error": "Failed to run EditorScript: " + json.path
 						}
 				else:
 					result = {
-							"error": "创建脚本失败:" + json.path
+							"error": "Failed to create script: " + json.path
 						}
 
 		"update_plan_list":
@@ -1180,31 +1180,31 @@ func use_tool(tool_call: AgentModelUtils.ToolCallsInfo) -> String:
 				singleton.update_plan_list.emit(list)
 				if active_index == 0:
 					result = {
-						"success": "更新任务列表成功。开始执行当前任务。"
+						"success": "Task list updated successfully. Starting execution of the current task."
 					}
 				elif all_finished:
 					result = {
-						"success": "更新任务列表成功。所有任务均已完成，回复用户。"
+						"success": "Task list updated successfully. All tasks are completed, replying to the user."
 					}
 				elif all_plan:
 					result = {
-						"success": "更新任务列表成功。开始执行第一项任务。"
+						"success": "Task list updated successfully. Starting execution of the first task."
 					}
 				else:
 					result = {
-						"success": "更新任务列表成功。停止输出，等待用户确认。"
+						"success": "Task list updated successfully. Stopping output, waiting for user confirmation."
 					}
 		_:
 			result = {
-				"error": "错误的function.name"
+				"error": "Invalid function.name"
 			}
 	if result == {}:
 		result = {
-			"error": "调用失败。请检查参数是否正确。"
+			"error": "Call failed. Please check if the parameters are correct."
 		}
 	return JSON.stringify(result)
 
-#写入文件
+# Write to file
 func write_file(path: String, content: String) -> bool:
 	DirAccess.make_dir_recursive_absolute(path)
 	var file = FileAccess.open(path, FileAccess.WRITE)
@@ -1219,53 +1219,53 @@ func write_file(path: String, content: String) -> bool:
 	else:
 		return false
 
-#设置某个场景中的某个节点的某个属性为某个值
+# Set a certain property of a certain node in a certain scene to a certain value
 func update_scene_node_property(scene_path: String, node_path: String, property_name: String, property_value: String) -> bool:
 	var target_node = get_target_node(scene_path, node_path)
 	if not target_node:
-		printerr("错误，未能找到"+scene_path+"内的目标节点"+node_path)
+		printerr("Error, could not find target node " + node_path + " in " + scene_path)
 		return false
 
-	print("正在设置属性 '", property_name, "' 的值为 '", property_value, "'...")
+	print("Setting property '", property_name, "' to '", property_value, "'...")
 
-	# 检查属性是否存在
+	# Check if property exists
 	if not property_name in target_node:
-		printerr("错误：节点 '", target_node.name, "' 没有名为 '", property_name, "' 的属性。")
+		printerr("Error: Node '", target_node.name, "' does not have a property named '", property_name, "'.")
 		return false
 
 	target_node.set(property_name, str_to_var(property_value))
 
-	# 通知编辑器属性已更改，以便更新UI（如检查器）
+	# Notify the editor that the property has changed to update the UI (e.g., inspector)
 	EditorInterface.edit_node(target_node)
 
 	return true
 
-#设置节点某个需要资源的属性（包括嵌套在资源内）
+# Set a property of a node that requires a resource (including those nested within resources)
 func set_resource_property(resource_path: String, scene_path: String, node_path: String, property_name: String) -> bool:
-	# 加载资源文件
+	# Load resource file
 	var resource = load(resource_path)
 	if resource == null:
-		print("错误: 无法加载资源文件: ", resource_path)
+		print("Error: Could not load resource file: ", resource_path)
 		return false
 
-	# 加载场景
+	# Load scene
 	var opened_scene = ResourceLoader.load(scene_path, "PackedScene") as PackedScene
 	if not opened_scene:
-		printerr("错误：无法打开场景 '", scene_path, "'。请检查路径是否正确。")
-		return false# 如果场景打开失败，则终止脚本
+		printerr("Error: Could not open scene '", scene_path, "'. Please check if the path is correct.")
+		return false # If scene open fails, terminate script
 	else:
 		EditorInterface.open_scene_from_path(scene_path)
 
-	# 获取场景的根节点
+	# Get the root node of the scene
 	var scene_root = EditorInterface.get_edited_scene_root()
 	if scene_root == null:
-		print("错误：场景打开后，无法获取其根节点。")
+		print("Error: Could not get root node after opening scene.")
 		return false
 
-	# 获取目标节点
+	# Get target node
 	var target_node = scene_root.get_node(node_path)
 	if target_node == null:
-		print("错误: 在场景中找不到节点路径: ", node_path)
+		print("Error: Could not find node path in scene: ", node_path)
 		return false
 
 	EditorInterface.get_selection().clear()
@@ -1273,59 +1273,59 @@ func set_resource_property(resource_path: String, scene_path: String, node_path:
 
 	var array := property_name.split("/")
 	if set_res(target_node, array, resource):
-		# 刷新编辑器以显示更改
+		# Refresh editor to show changes
 		EditorInterface.edit_node(target_node)
 
-		print("成功在编辑器中将资源挂载到节点属性")
+		print("Successfully attached resource to node property in the editor")
 		return true
 	else:
 		return false
 
-#通过递归尝试查找属性并设置
+# Try to find property and set it recursively
 func set_res(target: Object, property_target: Array[String], res: Resource):
 	if property_target.size() > 1:
 		var property = property_target.pop_front()
 		if property in target:
 			return set_res(target.get(property), property_target, res)
 		else:
-			printerr("路径存在问题")
+			printerr("There is a problem with the path")
 			return false
 	else:
 		if property_target[0] in target:
 			target.set(property_target[0], res)
 			return true
 		else:
-			printerr("未找到属性", property_target[0])
+			printerr("Property not found", property_target[0])
 			return false
 
-#命令行调用工具
+# Command line call tool
 func execute_command(command: String, args: Array = []) -> Dictionary:
 	var result = {
 		"success": false,
 		"output": []
 	}
 
-	# 获取项目目录
+	# Get project directory
 	var working_dir = ProjectSettings.globalize_path("res://")
 
-	# 在Linux/Mac上使用bash，Windows上使用cmd
+	# Use bash on Linux/Mac, cmd on Windows
 	var shell = "bash" if OS.get_name() != "Windows" else "cmd"
 	var shell_args = []
 
 	if OS.get_name() != "Windows":
-		 # 使用bash，先切换目录，然后执行命令
+		 # Use bash, switch directory first, then execute command
 		var full_command = "cd '" + working_dir + "' && " + command + " " + " ".join(args)
 		shell_args = ["-c", full_command]
 	else:
-		# 使用cmd，先切换目录，然后执行命令
+		# Use cmd, switch directory first, then execute command
 		var full_command = "cd /d \"" + working_dir + "\" && " + command + " " + " ".join(args)
 		shell_args = ["/c", full_command]
 
-	# 执行命令
+	# Execute command
 	var error_code = OS.execute(shell, shell_args, result.output, true, false)
 
 	if error_code == -1:
-		result.error = "命令执行失败"
+		result.error = "Command execution failed"
 		return result
 	else:
 		result.output = result.output
@@ -1333,36 +1333,36 @@ func execute_command(command: String, args: Array = []) -> Dictionary:
 
 		return result
 
-#运行EditorScript
+# Run EditorScript
 func run_editor_script(script_path: String) -> bool:
-	# 加载脚本资源
+	# Load script resource
 	var script = load(script_path) as Script
-	# 检查脚本是否成功加载
+	# Check if script is successfully loaded
 	if not script:
-		push_error("无法加载脚本: " + script_path)
+		push_error("Could not load script: " + script_path)
 		return false
-	# 创建脚本实例
+	# Create script instance
 	var script_instance = script.new()
 
-	# 检查实例是否成功创建
+	# Check if instance is successfully created
 	if not script_instance:
-		push_error("无法创建脚本实例: " + script_path)
+		push_error("Could not create script instance: " + script_path)
 		return false
 
-	#检查是否EditorScript
+	# Check if it is EditorScript
 	if not script_instance is EditorScript:
-		printerr("脚本非EditorScript：" + script_path)
+		printerr("Script is not EditorScript: " + script_path)
 		return false
 
-	# 如果脚本有_run方法，则调用它
+	# If script has _run method, call it
 	if script_instance.has_method("_run"):
 		script_instance._run()
 		return true
 	else:
-		push_error("脚本没有_run方法: " + script_path)
+		push_error("Script does not have _run method: " + script_path)
 		return false
 
-#获取TileSet数据工具
+# Get TileSet data tool
 func get_tileset_info(tileset: TileSet) -> Dictionary:
 
 	var tileset_data = {}
@@ -1378,7 +1378,7 @@ func get_tileset_info(tileset: TileSet) -> Dictionary:
 		tileset_data["texture/" + str(tileset.get_source_id(source_index))] = source.texture.resource_path
 	return tileset_data
 
-# 将 TileData 转换为字典的核心函数
+# Core function to convert TileData to dictionary
 func tile_data_to_dict(tile_data: TileData, tileset: TileSet, source_texture: Texture2D = null) -> Dictionary:
 	var dict := {}
 	var physics_layers_count = tileset.get_physics_layers_count()
@@ -1386,7 +1386,7 @@ func tile_data_to_dict(tile_data: TileData, tileset: TileSet, source_texture: Te
 	var custom_data_layers_count = tileset.get_custom_data_layers_count()
 	var occlusion_layers_count = tileset.get_occlusion_layers_count()
 
-	# 1. 基础属性
+	# 1. Basic properties
 	dict["flip_h"] = tile_data.flip_h
 	dict["flip_v"] = tile_data.flip_v
 	dict["transpose"] = tile_data.transpose
@@ -1394,13 +1394,13 @@ func tile_data_to_dict(tile_data: TileData, tileset: TileSet, source_texture: Te
 	dict["y_sort_origin"] = tile_data.get_y_sort_origin()
 	dict["material"] = str(tile_data.material.resource_path) if tile_data.material else ""
 
-	# 2. 纹理相关
+	# 2. Texture related
 	dict["texture_origin"] = tile_data.texture_origin
 
-	# 3. 颜色
+	# 3. Color
 	dict["modulate"] = var_to_str(tile_data.get_modulate())
 
-	# 4. 物理层（碰撞形状）
+	# 4. Physics layer (collision shapes)
 	var physics_layers := []
 	for layer_index in physics_layers_count:
 		var physic_layer := {}
@@ -1416,28 +1416,28 @@ func tile_data_to_dict(tile_data: TileData, tileset: TileSet, source_texture: Te
 		physics_layers.append(physic_layer)
 	dict["physics_layers"] = physics_layers
 
-	# 5. 导航层
+	# 5. Navigation layer
 	var navigation_layers := []
 	for layer_index in navigation_layers_count:
 		navigation_layers.append(tile_data.get_navigation_polygon(layer_index))
 	dict["navigation_layers"] = navigation_layers
 
-	# 6. 自定义数据层
+	# 6. Custom data layer
 	var custom_data := {}
 	for layer_index in custom_data_layers_count:
 		var layer_name = tileset.get_custom_data_layer_name(layer_index)
 		custom_data[layer_name] = tile_data.get_custom_data(layer_name)
 	dict["custom_data"] = custom_data
 
-	# 7. 地形与翻转
+	# 7. Terrain and flip
 	dict["terrain_set"] = tile_data.terrain_set
 	dict["terrain"] = tile_data.terrain
 	dict["probability"] = tile_data.probability
 
-	# 8. 备用属性（备用贴图）
+	# 8. Alternative properties (alternative textures)
 	dict["alternative_tile"] = tile_data.alternative_tile if "alternative_tile" in tile_data else -1
 
-	# 9. 光照遮挡
+	# 9. Light occlusion
 	var occlusion_layers := []
 	for layer_index in occlusion_layers_count:
 		var occlusion_layer := {}
@@ -1451,44 +1451,44 @@ func tile_data_to_dict(tile_data: TileData, tileset: TileSet, source_texture: Te
 
 	return dict
 
-#获取目标节点
+# Get target node
 func get_target_node(scene_path: String, node_path: String) -> Node:
 	if not ResourceLoader.exists(scene_path):
 		return null
 
 	var opened_scene = ResourceLoader.load(scene_path, "PackedScene") as PackedScene
 	if not opened_scene:
-		printerr("错误：无法打开场景 '", scene_path, "'。请检查路径是否正确。")
-		return null# 如果场景打开失败，则终止脚本
+		printerr("Error: Could not open scene '", scene_path, "'. Please check if the path is correct.")
+		return null # If scene open fails, terminate script
 	else:
 		EditorInterface.open_scene_from_path(scene_path)
 
 	var instance = opened_scene.instantiate()
 	if instance is Node2D:
-		print("这是一个2D场景")
+		print("This is a 2D scene")
 		EditorInterface.set_main_screen_editor("2D")
 	elif instance is Node3D:
-		print("这是一个3D场景")
+		print("This is a 3D scene")
 		EditorInterface.set_main_screen_editor("3D")
 	else:
-		print("该场景非2D也非3D")
+		print("This scene is neither 2D nor 3D")
 		EditorInterface.set_main_screen_editor("2D")
 	instance.call_deferred("queue_free")
 
 	var scene_root = EditorInterface.get_edited_scene_root()
 	if not scene_root:
-		printerr("错误：场景打开后，无法获取其根节点。")
+		printerr("Error: Could not get root node after opening scene.")
 		return null
 
-	# 3. 根据节点路径查找并选中目标节点
+	# 3. Find and select target node based on node path
 	var target_node = scene_root.get_node(node_path)
 	if not target_node:
-		printerr("错误：在场景 '", scene_root.name, "' 中找不到路径为 '", node_path, "' 的节点。请检查节点路径是否正确。")
+		printerr("Error: Could not find node with path '", node_path, "' in scene '", scene_root.name, "'. Please check if the node path is correct.")
 		return null
 
-	print("成功找到节点: ", target_node)
+	print("Successfully found node: ", target_node)
 
-	# 选中节点，这会自动在检查器中显示它
+	# Select node, this will automatically show it in the inspector
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(target_node)
 
