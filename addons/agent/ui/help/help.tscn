@@ -1,0 +1,263 @@
+[gd_scene load_steps=2 format=3 uid="uid://b83qwags1ffo8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tof6w"]
+font_size = 40
+
+[node name="Help" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="TitleBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "α"
+label_settings = SubResource("LabelSettings_tof6w")
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/TitleBar"]
+layout_mode = 2
+text = "Alpha Godot Agent User Guide"
+vertical_alignment = 1
+
+[node name="TabContainer" type="TabContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 4
+
+[node name="DesignPhilosophy" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer/DesignPhilosophy"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/DesignPhilosophy/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TabContainer/DesignPhilosophy/MarginContainer/VBoxContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b][font_size=18][color=#FF6B35]α - Starting from the heart, infinite possibilities[/color][/font_size][/b]
+[color=#666666]In the Greek alphabet, α is the beginning; in the AI era, α is infinity[/color]
+
+[b][font_size=16][color=#4A90E2]🌌 Philosophy of α[/color][/font_size][/b]
+
+[b]α, not just the beginning, but the starting point of infinite possibilities[/b]
+Like the singularity of the Big Bang, α provides infinite expanding space for your creativity
+Every idea is a new α, every implementation is a new universe
+
+[b][font_size=16][color=#4A90E2]✨ Why is α unique?[/color][/font_size][/b]
+
+[b]The path of evolution from \"beginning\" to \"infinity\"[/b]
+[ul]
+[b]α Start[/b]: Easy to use even with zero foundation, giving every idea a chance to start
+[b]α Evolution[/b]: AI intelligence grows with you, from simple scripts to complex systems, accompanying you all the way
+[b]α Infinity[/b]: No boundaries, no limits, your imagination is the only constraint
+[/ul]
+
+[b][font_size=16][color=#4A90E2]🎯 Mission of α[/color][/font_size][/b]
+
+[b]We don't just make tools, we create possibilities[/b]
+α is not just another plugin, it is the singularity of your creative universe
+Here, every \"beginning\" breeds infinite \"possibilities\"
+Every idea can find a path to implementation
+
+[b][font_size=16][color=#4A90E2]💫 Developer's Note[/color][/font_size][/b]
+
+\"Choosing α is choosing to believe:
+Believe that every great game starts with a simple idea
+Believe that technology should not be a barrier to creativity
+Believe that AI can be the development partner that understands you best\"
+
+[b][font_size=16][color=#4A90E2]🚀 Join the α Universe[/color][/font_size][/b]
+
+[b]Starting today, let your game development journey:
+Start with α, walk towards infinity[/b]
+
+[center][i][color=#FF6B35]\"α - Your creativity starts here and extends to infinity\"[/color][/i][/center]
+"
+fit_content = true
+
+[node name="Chat" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer/Chat"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Chat/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TabContainer/Chat/MarginContainer/VBoxContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b][font_size=16][color=#4A90E2]🎇 Usage[/color][/font_size][/b]
+After activating the plugin, you can find Alpha in the right sidebar.
+
+[b][font_size=16][color=#4A90E2]🗨 Chat[/color][/font_size][/b]
+
+Enter your question in the input box below Alpha and click send to chat with AI.
+
+[b][font_size=16][color=#4A90E2]✨ Roles[/color][/font_size][/b]
+Alpha supports roles, you can select a role to chat with.
+
+[b][font_size=16][color=#4A90E2]✨ Models[/color][/font_size][/b]
+Alpha supports multi-provider configuration, allowing you to choose from various providers and models.
+
+[b][font_size=16][color=#4A90E2]🧲 References[/color][/font_size][/b]
+If you want to reference a file, you can drag it from the editor into the input box.
+Currently, you can drag files, folders, or nodes from the FileSystem sidebar, Scene Tree, or Script Editor sidebar.
+
+After sending referenced files, Alpha will prioritize reading their content, making the answers more accurate.
+"
+fit_content = true
+
+[node name="History" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer/History"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/History/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TabContainer/History/MarginContainer/VBoxContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "Alpha records every conversation. Just click on History in the top left corner to view past records.
+
+Clicking a history record allows you to restore and continue that conversation.
+
+Clicking the delete button will remove the conversation record. This cannot be undone.
+
+History is saved in the project configuration. To find it, click Project > Open \"User Data\" Folder in Godot.
+
+In the opened folder, you can find the .alpha folder, where history.json stores the records."
+fit_content = true
+
+[node name="Memory" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer/Memory"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Memory/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TabContainer/Memory/MarginContainer/VBoxContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "Alpha has a memory function to record user input.
+
+Simply type [code]/memory[/code] in the input box, specify the storage location ([code]global[/code] or [code]project[/code]), and then enter the memory to be saved.
+
+It will be saved after sending.
+
+Try it out: type [code]/memory project I am xxx[/code] in the command line. Once saved, ask Alpha \"Who am I?\"
+
+You can also select Memory in the top right of the Settings panel and enter the memory to save.
+
+Note: To delete a memory, select Memory in the Settings panel and delete the relevant entry."
+fit_content = true
+
+[node name="About" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TabContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer/About"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/About/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TabContainer/About/MarginContainer/VBoxContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "Alpha is an open-source project. Project address: https://github.com/925236118/GodotAiAgent
+
+Project uses the MIT open-source license
+
+Author: Moshanzhu (925236118)
+
+Contributors:
+[ul]
+Aikeke (3111749871)
+Uesugi En (1225257993)
+Lan (1712384230)
+Valar (1294579729)
+Jaxson (1253318213)
+Lao Bai (724064465)
+Hungry (1042278557)
+[/ul]
+
+Community: Godot Village
+
+PR Contributors:
+[ul]
+TonyZhao (https://github.com/tonyzhao-jt)
+[/ul]"
+fit_content = true
