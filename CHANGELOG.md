@@ -3,106 +3,106 @@
 All notable changes to this project will be documented in this file.
 
 ## [0.3.0-bugfix-20260208] - 2026-02-08
-### 🐛 Bug Fixes (问题修复)
-- 删除新手村相关内容
+### 🐛 Bug Fixes
+- Remove "Novice Village" related content
 
 ## [0.3.0] - 2025-01-09
 
-### ✨ New Features (新增功能)
+### ✨ New Features
 - **UI**:
-  - 重构整个Agent的各个组件和功能页面的样式。
-  - 在发送键为 Enter 时，按 Ctrl+Enter 应换行。
-  - 优化各类按钮样式。
-- **模型管理**:
-  - 添加供应商配置功能，可调用各种 OpenAI 风格的供应商和 Ollama。([#1](https://github.com/925236118/AlphaAgent/pull/1))
-  - 添加多个默认供应商及其模型，优化供应商管理功能。
-  - 添加模型管理界面，添加检测供应商是否可用功能。
-  - 添加点击获取模型列表功能。
-  - 重构调用模型节点为随时创建，减少用户 secret_key 泄露风险。
-- **角色功能**:
-  - 开发角色提示词功能。添加三个默认角色以及相关提示词和工具配置。
-- **对话功能**:
-  - 添加停止和错误展示功能。
-  - 添加结束提示，并添加重新发送功能。
-  - 添加复制按钮。
-  - 删除Ask和Agent模式。
-- **任务规划**:
-  - 添加规划任务功能及相关 UI。
-  - 优化任务规划 UI，新建对话时清除任务规划列表。
+  - Refactor the styles of all Agent components and functional pages.
+  - When the send key is Enter, Ctrl+Enter should create a new line.
+  - Optimize various button styles.
+- **Model Management**:
+  - Add supplier configuration functionality, allowing calls to various OpenAI-style suppliers and Ollama. ([#1](https://github.com/925236118/AlphaAgent/pull/1))
+  - Add multiple default suppliers and their models, optimize supplier management.
+  - Add model management interface, add functionality to check if a supplier is available.
+  - Add click-to-fetch model list functionality.
+  - Refactor model calling nodes to be created on-demand, reducing the risk of secret_key leakage.
+- **Role Functionality**:
+  - Develop role prompt functionality. Add three default roles with related prompts and tool configurations.
+- **Chat Functionality**:
+  - Add stop and error display functionality.
+  - Add completion hints and re-send functionality.
+  - Add copy button.
+  - Remove Ask and Agent modes.
+- **Task Planning**:
+  - Add task planning functionality and related UI.
+  - Optimize task planning UI, clear task list when starting a new conversation.
 - **Tools**:
-  - 添加获取 TileSet 信息工具，封装获取节点函数。
-  - 添加命令行调用工具，默认将在项目目录下执行。
-  - 添加 update_scene_node_property 工具。
-  - 添加工具将资源文件挂载到指定属性上（允许嵌套资源）。
-  - 添加工具将资源引用给指定节点的指定属性上。
-- **历史记录**:
-  - 优化历史记录功能。
-  - 修改历史记录保存位置。
-  - 修改历史记录和标题按钮为 Window 弹窗。
-- **记忆功能**
-  - 优化记忆功能页面。
+  - Add TileSet information tool, encapsulate node retrieval functions.
+  - Add command-line execution tool, defaulting to the project directory.
+  - Add update_scene_node_property tool.
+  - Add tool to attach resource files to specified properties (supports nested resources).
+  - Add tool to assign resource references to specified properties of specified nodes.
+- **History**:
+  - Optimize history functionality.
+  - Change history save location.
+  - Change history and title buttons to Window popups.
+- **Memory Functionality**
+  - Optimize memory functionality page.
 
-### 🐛 Bug Fixes (问题修复)
-- 修复多次点击历史记录会创建多次问题。
-- 修复输入框占位词错误问题。
-- 修复下拉框遮挡输入的问题。
-- 修复模型管理中显示的支持标签错误问题。
-- 删除项目中存在的安全密钥。
-- 修复所有的按钮的Tooltip文案([#2](https://github.com/925236118/AlphaAgent/issues/2))
+### 🐛 Bug Fixes
+- Fix issue where clicking history multiple times creates multiple entries.
+- Fix incorrect placeholder text in input box.
+- Fix dropdown menu blocking input.
+- Fix incorrect support tags displayed in model management.
+- Remove security keys existing in the project.
+- Fix tooltip text for all buttons ([#2](https://github.com/925236118/AlphaAgent/issues/2))
 
-### 🔧 Improvements (优化改进)
-- 移除历史记录文件并调整设置路径初始化逻辑。
-- 插件启动单例模式完善。
-- 抽象出 AgentModelUtils 类作为所有模型通用工具集。
-- 更新部分工具描述和参数限制。
-- 精简提示词。
-- 修改帮助内容
-- 为全局设置文件添加版本号，防止多版本之间互相影响
-- 添加爱赞助链接
+### 🔧 Improvements
+- Remove history files and adjust settings path initialization logic.
+- Improve plugin startup singleton pattern.
+- Abstract AgentModelUtils class as a general utility set for all models.
+- Update some tool descriptions and parameter limits.
+- Streamline prompts.
+- Modify help content.
+- Add version number to global settings file to prevent cross-version interference.
+- Add sponsorship link (iSponsorship).
 
 ## [0.2.0] - 2025-12-04
 
-### ✨ New Features (新增功能)
+### ✨ New Features
 - **Settings**:
-  - 添加设置界面和全局Setting配置系统。
-  - 添加是否使用思考功能的配置选项。
-  - 添加是否要自动展开思考内容选项
-  - 添加自定义密钥选项
+  - Add settings interface and global Setting configuration system.
+  - Add configuration option for using the reasoning/thinking feature.
+  - Add option for whether to automatically expand reasoning content.
+  - Add custom secret key option.
 - **AI Assistant**:
-  - 添加用户输入框内回车发送消息功能。
-  - Agent调用工具支持思考模式。
-  - 可展示调用工具的请求和返回内容。
+  - Add feature to send message by pressing Enter in the input box.
+  - Agent tool calls now support reasoning mode.
+  - Can display request and response content for tool calls.
 - **Tools**:
-  - 优化查询文件目录信息，可查看部分目录，在大项目中减少性能消耗和卡死。
-  - 添加获取图片信息工具。
-  - 添加设置自动加载工具（支持设置或删除）。
-  - 添加编辑器修改文件工具
-  - 添加调用编辑器打开资源工具
-  - 添加检查脚本语法错误工具
+  - Optimize directory information query, allowing viewing of specific directories to reduce performance overhead and freezing in large projects.
+  - Add image information retrieval tool.
+  - Add auto-load setting tool (supports adding or removing).
+  - Add editor file modification tool.
+  - Add tool to call editor to open resources.
+  - Add script syntax error check tool.
 
-### 🐛 Bug Fixes (问题修复)
-- 修复添加记忆后需要新开一个对话的问题。
-- 修复恢复历史记录时工具调用结果未恢复的问题。
-- 修复调用get_image_info阻塞问题。
+### 🐛 Bug Fixes
+- Fix issue where a new conversation was needed after adding memory.
+- Fix issue where tool call results were not restored when resuming history.
+- Fix blocking issue when calling get_image_info.
 
-### 🔧 Improvements (优化改进)
-- 添加Agent面板最小宽度。
-- 更新工具和错误处理机制。
-- 更新提示词。
-- 删除无关文件，优化项目结构。
+### 🔧 Improvements
+- Add minimum width for Agent panel.
+- Update tools and error handling mechanism.
+- Update prompts.
+- Delete irrelevant files and optimize project structure.
 
 ## [0.1.0] - 2025-12-01
 
-### ✨ New Features (新增功能)
+### ✨ New Features
 - **AI Assistant**:
-  - 添加对话功能以及Ask、Agent模式。
-  - 添加了生成对话标题的功能。
-  - 完成了历史记录功能 (History Container)，支持查看及管理过往对话。
-  - 添加了记忆功能，提升上下文理解能力。
-  - 引入了配置文件系统，用于管理插件设置。
+  - Add chat functionality and Ask/Agent modes.
+  - Added conversation title generation functionality.
+  - Completed history functionality (History Container), supporting viewing and management of past conversations.
+  - Added memory functionality to enhance context understanding.
+  - Introduced a configuration system for managing plugin settings.
 - **Tools**:
-  - 新增脚本工具，辅助开发流程。添加7种工具。
+  - Added script tools to assist development workflow. Added 7 tools.
 - **UI**:
-  - 新增主面板UI以及界面。
-  - 新增帮助页面。
-  - 主面板添加了跳转至官方文档/页面的链接。
+  - Added main panel UI and interface.
+  - Added help page.
+  - Main panel added links to official documentation/pages.

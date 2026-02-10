@@ -1,7 +1,7 @@
 # Full SDD workflow
 
 ## Configuration
-- **Artifacts Path**: {@artifacts_path} → `.zenflow/tasks/{task_id}`
+- **Artifacts Path**: .zenflow/tasks/translate-3dc8
 
 ---
 
@@ -18,17 +18,17 @@ Create a Product Requirements Document (PRD) based on the feature description.
 4. Make reasonable decisions for minor details based on context and conventions
 5. If user can't clarify, make a decision, state the assumption, and continue
 
-Save the PRD to `{@artifacts_path}/requirements.md`.
+Save the PRD to `.zenflow/tasks/translate-3dc8/requirements.md`.
 
 ### [x] Step: Technical Specification
 <!-- chat-id: ba785096-09d1-4163-8336-62b1addcf6b9 -->
 
-Create a technical specification based on the PRD in `{@artifacts_path}/requirements.md`.
+Create a technical specification based on the PRD in `.zenflow/tasks/translate-3dc8/requirements.md`.
 
 1. Review existing codebase architecture and identify reusable components
 2. Define the implementation approach
 
-Save to `{@artifacts_path}/spec.md` with:
+Save to `.zenflow/tasks/translate-3dc8/spec.md` with:
 - Technical context (language, dependencies)
 - Implementation approach referencing existing code patterns
 - Source code structure changes
@@ -36,24 +36,35 @@ Save to `{@artifacts_path}/spec.md` with:
 - Delivery phases (incremental, testable milestones)
 - Verification approach using project lint/test commands
 
-### [ ] Step: Planning
+### [x] Step: Planning
 
-Create a detailed implementation plan based on `{@artifacts_path}/spec.md`.
+Create a detailed implementation plan based on `.zenflow/tasks/translate-3dc8/spec.md`.
 
 1. Break down the work into concrete tasks
 2. Each task should reference relevant contracts and include verification steps
 3. Replace the Implementation step below with the planned tasks
 
-Rule of thumb for step size: each step should represent a coherent unit of work (e.g., implement a component, add an API endpoint). Avoid steps that are too granular (single function) or too broad (entire feature).
+### [ ] Phase 1: Documentation and Prompts
+- [x] Translate `README.md`
+- [x] Translate `CHANGELOG.md`
+- [x] Translate `TODOLIST.md`
+- [ ] Translate `docs/tools.md`
+- [ ] Translate `addons/agent/prompt/system_zh.md`
+- [ ] Translate `addons/agent/config.tres`
 
-Important: unit tests must be part of each implementation task, not separate tasks. Each task should implement the code and its tests together, if relevant.
+### [ ] Phase 2: Core Configuration and Tools
+- [ ] Translate `addons/agent/plugin.cfg`
+- [ ] Translate `addons/agent/scripts/role_config.gd`
+- [ ] Translate `addons/agent/scripts/model_config.gd`
+- [ ] Translate `addons/agent/tools/tools.gd`
 
-If the feature is trivial and doesn't warrant full specification, update this workflow to remove unnecessary steps and explain the reasoning to the user.
+### [ ] Phase 3: UI and Scenes
+- [ ] Translate `addons/agent/ui/main_panel.tscn` and `addons/agent/ui/main_panel.gd`
+- [ ] Translate `addons/agent/ui/setting/setting.tscn` and `addons/agent/ui/setting/setting.gd`
+- [ ] Translate UI components in `addons/agent/ui/models/`, `role/`, `plan/`, `memory/`, `history/`, `chat/`, `help/`, `customdropdown/`
+- [ ] Translate `addons/agent/agent.gd`, `addons/agent/agent_singleton.gd`, and `control.gd`
 
-Save to `{@artifacts_path}/plan.md`.
-
-### [ ] Step: Implementation
-
-This step should be replaced with detailed implementation tasks from the Planning step.
-
-If Planning didn't replace this step, execute the tasks in `{@artifacts_path}/plan.md`, updating checkboxes as you go. Run planned tests/lint and record results in plan.md.
+### [ ] Phase 4: Verification and Final Report
+- [ ] Verify no Chinese characters remain
+- [ ] Ensure all GDScript files have valid syntax
+- [ ] Create translation report

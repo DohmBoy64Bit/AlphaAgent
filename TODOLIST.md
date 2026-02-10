@@ -1,73 +1,72 @@
 # TODOLIST
 
-## 简介
-此处列出了现在已有的和后续需要开发的功能
+## Introduction
+This list includes existing features and those planned for future development.
 
 
-## 工具
-### 已完成
-| #   | 工具名称                     | 分类       | 简要描述                            |
+## Tools
+### Completed
+| #   | Tool Name                     | Category       | Brief Description                            |
 | --- | ---------------------------- | ---------- | ----------------------------------- |
-| 1   | `get_project_info`           | 查询       | 获取 Godot 引擎、系统和项目配置信息 |
-| 2   | `get_editor_info`            | 查询       | 获取编辑器当前打开的场景和脚本状态  |
-| 3   | `get_project_file_list`      | 查询       | 获取项目中所有文件及其 UID 列表     |
-| 4   | `read_file`                  | 文件操作   | 读取指定文件的内容                  |
-| 5   | `write_file`                 | 文件操作   | 写入或覆盖文件内容                  |
-| 6   | `create_folder`              | 文件操作   | 创建文件夹                          |
-| 7   | `get_class_doc`              | 查询       | 获取 Godot 原生类的文档信息         |
-| 8   | `add_script_to_scene`        | 场景操作   | 将脚本加载到场景节点上              |
-| 9   | `sep_script_to_scene`        | 场景操作   | 将脚本从场景节点上分离              |
-| 10  | `get_image_info`             | 查询       | 获取图片文件信息                    |
-| 11  | `set_singleton`              | 配置       | 设置或删除项目自动加载脚本或场景    |
-| 12  | `check_script_error`         | 调试       | 检查脚本中的语法错误                |
-| 13  | `open_resource`              | 编辑器操作 | 使用编辑器打开资源文件              |
-| 14  | `update_script_file_content` | 编辑器操作 | 使用编辑器编辑脚本内容 |
-| 15  | `update_scene_node_property` | 编辑器操作 | 设置某个场景中的某个节点的某个属性为某个值 |
-| 16  | `set_resource_property`      | 编辑器操作 | 将资源挂载到某个场景的某个属性，支持嵌套资源 |
-| 17  | `execute_command`            | 命令行操作 | 允许agent直接在项目目录下调用命令行工具 |
-| 18  | `editor_script_feature`      | 编辑器操作 | 编写脚本可以直接运行的脚本，并运行（暂不开放agent调用） |
+| 1   | `get_project_info`           | Query       | Get Godot engine, system, and project configuration information |
+| 2   | `get_editor_info`            | Query       | Get current open scenes and script states in the editor |
+| 3   | `get_project_file_list`      | Query       | Get a list of all files and their UIDs in the project |
+| 4   | `read_file`                  | File Ops   | Read the content of a specified file |
+| 5   | `write_file`                 | File Ops   | Write or overwrite file content |
+| 6   | `create_folder`              | File Ops   | Create a folder                          |
+| 7   | `get_class_doc`              | Query       | Get documentation for native Godot classes |
+| 8   | `add_script_to_scene`        | Scene Ops   | Load a script onto a scene node              |
+| 9   | `sep_script_to_scene`        | Scene Ops   | Detach a script from a scene node              |
+| 10  | `get_image_info`             | Query       | Get image file information                    |
+| 11  | `set_singleton`              | Config       | Set or remove project autoload scripts or scenes    |
+| 12  | `check_script_error`         | Debug       | Check for syntax errors in a script                |
+| 13  | `open_resource`              | Editor Ops | Use the editor to open a resource file              |
+| 14  | `update_script_file_content` | Editor Ops | Use the editor to edit script content |
+| 15  | `update_scene_node_property` | Editor Ops | Set a specific property of a specific node in a scene to a specific value |
+| 16  | `set_resource_property`      | Editor Ops | Attach a resource to a property of a scene, supports nested resources |
+| 17  | `execute_command`            | CLI Ops | Allow the agent to call command-line tools directly in the project directory |
+| 18  | `editor_script_feature`      | Editor Ops | Write scripts that can be run directly (not yet available for agent calls) |
 
 
-### 待完成
-- 操作AnimationPlayer中的动画资源
-    - 加载动画资源后，根据ai结果分别添加动画、轨道。ai结果应是一个json数组，这样可以一次返回，多次设置。
-- 操作TileSet中的数据
-    - 根据ai返回的json数组数据，设置瓦片的数据
-- 获取TileSet中的数据
-    - 可筛选图集
-    - 将图集中的瓦片信息、坐标、大小、物理、渲染、光照、导航、
+### To Do
+- Manipulate animation resources in AnimationPlayer
+    - After loading animation resources, add animations and tracks based on AI results. AI results should be a JSON array to allow multi-step setup in one pass.
+- Manipulate data in TileSet
+    - Set tile data based on JSON array data returned by AI
+- Retrieve data from TileSet
+    - Filterable atlases
+    - Include tile info from atlases: coordinates, size, physics, rendering, lighting, navigation, etc.
 
 
 
-## 交互
+## Interaction
 
-### 已完成
-- 添加思考模式
-- 将设置改为全局设置
-- 添加设置项
-    - 发送后清空输入
-    - secret key
-    - 是否自动展开思考
-    - 添加引用后不自动填写文件名
+### Completed
+- Add reasoning mode
+- Change settings to global configuration
+- Add setting items
+    - Clear input after sending
+    - Secret key
+    - Whether to automatically expand reasoning
+    - Do not automatically fill file names after adding references
 
 
-### 待完成
-- 添加记忆管理面板
-- 添加设置项
-    暂无
-- 优化Ask模式为可以调用工具但不可写文件的模式
-- 引用时可以使用快捷键添加引用的代码段，将位置和代码路径一起发送给ai。
-- 输入位置添加快捷键快速发送
-- 如果没有任何用户输入，则不应可以发送消息
-- 为对话添加todo list功能，让其可以先规划任务、然后再依次完成
-- 为对话添加总结功能，总结后可开启一段新对话，并重新发送系统提示词
-- 添加引用后应在当前光标位置立刻添加一个文件名字符串，避免用户再次输入。使用TextEdit.insert_text_at_caret(text: String, caret_index: int = -1)
-- 添加DeepSeek报错后的错误信息展示
-    - 完成error信号
-    - 需要添加反馈
-- 添加用户中断AI请求功能
-- 修复历史记录项按钮悬停向下移动鼠标会导致按钮一直出现问题
-- 添加作者页面跳转
-- 添加从某个位置重新开始
-- 添加修改的文件列表，以及撤回功能
-- 
+### To Do
+- Add memory management panel
+- Add setting items
+    None at the moment
+- Optimize Ask mode to allow tool calls but forbid file writing
+- Use shortcuts to add code snippets when referencing, sending both position and file path to AI.
+- Add shortcuts in the input field for quick sending
+- Messages should not be sent if there is no user input
+- Add todo list functionality to conversations, allowing for task planning before sequential execution
+- Add summary functionality to conversations, allowing for a new conversation with a fresh system prompt after summarizing
+- After adding a reference, a file name string should be inserted at the cursor to avoid manual input. Use TextEdit.insert_text_at_caret(text: String, caret_index: int = -1)
+- Add error information display for DeepSeek errors
+    - Complete error signal
+    - Needs feedback integration
+- Add functionality to interrupt AI requests
+- Fix issue where hovering over history items and moving the mouse down causes the button to stay visible
+- Add link to author's page
+- Add functionality to restart from a specific point
+- Add modified file list and undo functionality
