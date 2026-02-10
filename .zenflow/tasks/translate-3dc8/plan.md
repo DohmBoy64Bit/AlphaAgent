@@ -7,7 +7,8 @@
 
 ## Workflow Steps
 
-### [ ] Step: Requirements
+### [x] Step: Requirements
+<!-- chat-id: 0cd866d4-de33-4cfb-9ab0-3c49bf851f9e -->
 
 Create a Product Requirements Document (PRD) based on the feature description.
 
