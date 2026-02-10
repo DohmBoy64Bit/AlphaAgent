@@ -24,21 +24,21 @@ size_flags_horizontal = 2
 [node name="FinishEditButton" type="Button" parent="."]
 visible = false
 layout_mode = 2
-tooltip_text = "结束编辑"
+tooltip_text = "Finish editing"
 mouse_default_cursor_shape = 2
 theme_type_variation = &"PrimaryButton"
-text = "完成"
+text = "Done"
 
 [node name="EditButton" type="Button" parent="."]
 layout_mode = 2
-tooltip_text = "编辑"
+tooltip_text = "Edit"
 mouse_default_cursor_shape = 2
 theme_type_variation = &"SecondaryButton"
-text = " 编辑 "
+text = " Edit "
 
 [node name="RemoveButton" type="Button" parent="."]
 layout_mode = 2
-tooltip_text = "删除记忆"
+tooltip_text = "Delete memory"
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DangerButton"
-text = " 删除 "
+text = " Delete "

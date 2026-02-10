@@ -17,7 +17,7 @@ func _enter_tree() -> void:
 	var main_panel = MAIN_PANEL.instantiate()
 	add_control_to_dock(EditorPlugin.DOCK_SLOT_RIGHT_UL, main_panel)
 
-	# 初始化单例并设置 main_panel
+	# Initialize singleton and set main_panel
 	var singleton = AlphaAgentSingleton.get_instance()
 	singleton.set_main_panel(main_panel)
 	singleton.set_editor_plugin(self)
@@ -30,7 +30,7 @@ func _exit_tree() -> void:
 		remove_control_from_docks(main_panel)
 		main_panel.queue_free()
 
-	# 清理单例引用
+	# Clean up singleton references
 	singleton.set_main_panel(null)
 	singleton.set_editor_plugin(null)
 
@@ -81,10 +81,10 @@ class GlobalSetting:
 		self.auto_add_file_ref = json.get("auto_add_file_ref", true)
 		self.send_shortcut = json.get("send_shortcut", SendShotcut.Enter)
 
-		# 初始化模型管理器
+		# Initialize model manager
 		model_manager = ModelConfig.ModelManager.new(models_file)
 
-		# 初始化角色管理器
+		# Initialize role manager
 		role_manager = AgentRoleConfig.RoleManager.new(roles_file)
 
 	func save_global_setting():
@@ -103,16 +103,16 @@ static var global_setting := GlobalSetting.new()
 static var project_memory: Array[String] = []
 static var global_memory: Array[String] = []
 
-# ========== 场景树辅助函数 ==========
+# ========== Scene Tree Helper Functions ==========
 
-# 安全地获取场景树（用于等待帧，兼容编辑器和插件运行）
+# Safely get scene tree (used for waiting for frame, compatible with editor and plugin execution)
 static func get_scene_tree() -> SceneTree:
-	# 优先使用单例的场景树
+	# Prioritize using the singleton's scene tree
 	var singleton = AlphaAgentSingleton.get_instance()
 	return singleton.get_scene_tree()
 
-# 等待场景树可用并等待一帧（统一处理，兼容插件和编辑器环境）
-# 已迁移到 AlphaAgentSingleton，这里保留作为向后兼容的代理
+# Wait for scene tree availability and wait for one frame (unified handling, compatible with plugin and editor environments)
+# Migrated to AlphaAgentSingleton, retained here as a proxy for backward compatibility
 static func wait_for_scene_tree_frame():
 	var singleton = AlphaAgentSingleton.get_instance()
 	await singleton.wait_for_scene_tree_frame()

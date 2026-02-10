@@ -62,7 +62,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ub8p6")
-text = "模型"
+text = "Model"
 
 [node name="ModelName" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -94,17 +94,17 @@ theme_override_styles/separator = SubResource("StyleBoxLine_3clfn")
 [node name="SupportReasoner" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer2"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "支持思考"
+text = "Supports Thinking"
 
 [node name="SupportTool" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer2"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "支持工具"
+text = "Supports Tools"
 
 [node name="IsActive" type="CheckButton" parent="HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "是否启用。启用后才可以在对话中使用。"
+tooltip_text = "Whether to enable. Only enabled models can be used in chat."
 mouse_default_cursor_shape = 2
 theme_override_styles/focus = SubResource("StyleBoxEmpty_3clfn")
 theme_override_icons/checked = ExtResource("2_3clfn")
@@ -116,19 +116,19 @@ layout_mode = 2
 [node name="EditButton" type="Button" parent="HBoxContainer/VBoxContainer2"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "编辑模型"
+tooltip_text = "Edit model"
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_cxaef")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_cxaef")
 theme_override_styles/hover = SubResource("StyleBoxFlat_cxaef")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_cxaef")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_v6vjr")
-text = "编辑"
+text = "Edit"
 
 [node name="RemoveButton" type="Button" parent="HBoxContainer/VBoxContainer2"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "删除模型"
+tooltip_text = "Delete model"
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DangerButton"
-text = "删除"
+text = "Delete"

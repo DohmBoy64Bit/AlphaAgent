@@ -60,11 +60,12 @@ Create a detailed implementation plan based on `.zenflow/tasks/translate-3dc8/sp
 - [x] Translate `addons/agent/scripts/model_config.gd`
 - [x] Translate `addons/agent/tools/tools.gd`
 
-### [ ] Phase 3: UI and Scenes
-- [ ] Translate `addons/agent/ui/main_panel.tscn` and `addons/agent/ui/main_panel.gd`
-- [ ] Translate `addons/agent/ui/setting/setting.tscn` and `addons/agent/ui/setting/setting.gd`
-- [ ] Translate UI components in `addons/agent/ui/models/`, `role/`, `plan/`, `memory/`, `history/`, `chat/`, `help/`, `customdropdown/`
-- [ ] Translate `addons/agent/agent.gd`, `addons/agent/agent_singleton.gd`, and `control.gd`
+### [x] Phase 3: UI and Scenes
+<!-- chat-id: ced14477-60a4-460e-8a77-ece7a6efd63d -->
+- [x] Translate `addons/agent/ui/main_panel.tscn` and `addons/agent/ui/main_panel.gd`
+- [x] Translate `addons/agent/ui/setting/setting.tscn` and `addons/agent/ui/setting/setting.gd`
+- [x] Translate UI components in `addons/agent/ui/models/`, `role/`, `plan/`, `memory/`, `history/`, `chat/`, `help/`, `customdropdown/`
+- [x] Translate `addons/agent/agent.gd`, `addons/agent/agent_singleton.gd`, and `control.gd`
 
 ### [ ] Phase 4: Verification and Final Report
 - [ ] Verify no Chinese characters remain

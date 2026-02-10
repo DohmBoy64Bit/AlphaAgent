@@ -43,10 +43,10 @@ func update_list(list: Array[AlphaAgentSingleton.PlanItem]):
 			all_finished = false
 
 	if all_finished:
-		plan_text.text = "任务完成"
+		plan_text.text = "Task Completed"
 		all_finished_icon.show()
 	else:
-		plan_text.text = "正在执行任务 %d / %d" % [active_index + 1, list.size()]
+		plan_text.text = "Executing task %d / %d" % [active_index + 1, list.size()]
 		all_finished_icon.hide()
 
 func clear_items():

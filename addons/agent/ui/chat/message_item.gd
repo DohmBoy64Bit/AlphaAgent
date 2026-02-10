@@ -71,7 +71,7 @@ func _process(delta: float) -> void:
 
 func update_think_content(text: String, start_timer: bool = true):
 	message_type = MessageType.AssistantMessage
-	# 只有在 show_think 为 true 时才更新 thinking 内容
+	# Only update thinking content when show_think is true
 	if not show_think:
 		return
 
@@ -79,13 +79,13 @@ func update_think_content(text: String, start_timer: bool = true):
 	think_container.show()
 	think_content.text = text
 	if not thinking:
-		thinking_label.text = "思考了"
+		thinking_label.text = "Thought for"
 
 func update_message_content(text: String):
 	message_type = MessageType.AssistantMessage
 	thinking = false
 	if show_think:
-		thinking_label.text = "思考了"
+		thinking_label.text = "Thought for"
 	message_content.text = text
 	if message_content.text.trim_prefix(" ") != "":
 		message_container.show()
@@ -110,7 +110,7 @@ func response_use_tool():
 	wait_using_tool.show()
 
 	var wait_placeholder_text = [
-		" 正在等待 Agent 调用工具，请耐心等待 "
+		" Waiting for Agent to call tools, please wait "
 	]
 
 	wait_using_tool_rich_text_label.text = "[agent_thinking freq=5.0 span=5.0] %s [/agent_thinking]" % wait_placeholder_text.pick_random()
@@ -121,7 +121,7 @@ func used_tools(tool_calls: Array):
 	for tool in tool_calls:
 		var use_tool_item = USE_TOOL_ITEM.instantiate()
 		use_tool_container.add_child(use_tool_item)
-		use_tool_item.update_title("调用工具 " + tool.function.name)
+		use_tool_item.update_title("Calling tool " + tool.function.name)
 		use_tool_item.id = tool.id
 		use_tool_item.update_request(tool.function.arguments)
 		use_tool_list[tool.id] = use_tool_item
@@ -140,7 +140,7 @@ func on_click_rich_text_url(meta):
 	elif meta_string.begins_with("http"):
 		OS.shell_open(meta_string)
 	else:
-		print("不支持的跳转方式，您可以复制链接后自行跳转： ", meta)
+		print("Unsupported jump method, you can copy the link and jump yourself: ", meta)
 
 func update_error_message(error_content: String, detail: String):
 	message_type = MessageType.ErrorMessage
@@ -152,7 +152,7 @@ func update_error_message(error_content: String, detail: String):
 	user_message_container.hide()
 
 	error_message_container.show()
-	error_message_label.text = "[color=red]错误：" + error_content + "[/color]\n" + detail
+	error_message_label.text = "[color=red]Error: " + error_content + "[/color]\n" + detail
 
 func update_finished_message(type: String):
 	finish_message.show()

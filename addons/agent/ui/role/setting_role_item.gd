@@ -34,7 +34,7 @@ func on_click_more_button(id: MoreActionType):
 			get_tree().root.add_child(edit_role_window)
 			edit_role_window.set_role_info(role_info)
 			edit_role_window.popup_centered()
-			edit_role_window.title = "编辑角色"
+			edit_role_window.title = "Edit Role"
 			edit_role_window.edit_role_node = self
 			edit_role_window.set_window_mode(AgentEditRoleWindow.WindowMode.Edit)
 		MoreActionType.Remove:
@@ -49,7 +49,7 @@ func set_role_info(_role_info: AgentRoleConfig.RoleInfo):
 	if role_name_label:
 		role_name_label.text = role_info.name
 	if custom_prompt:
-		custom_prompt.text = role_info.prompt if role_info.prompt != "" else "没有用户提示词"
+		custom_prompt.text = role_info.prompt if role_info.prompt != "" else "No user prompt"
 		custom_prompt.tooltip_text = custom_prompt.text
 	if function_call_container:
 		for function_item in function_call_container.get_children():

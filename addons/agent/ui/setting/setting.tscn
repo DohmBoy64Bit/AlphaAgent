@@ -39,37 +39,37 @@ theme_override_constants/margin_bottom = 12
 
 [node name="Label" type="Label" parent="SettingPanel/SettingItemsContainer/MarginContainer"]
 layout_mode = 2
-text = "对话设置"
+text = "Chat Settings"
 label_settings = SubResource("LabelSettings_83qt4")
 
 [node name="AutoClearSetting" parent="SettingPanel/SettingItemsContainer" instance=ExtResource("1_ca3bj")]
 layout_mode = 2
-setting_name = "发送后自动清空"
+setting_name = "Auto-clear after sending"
 setting_key = "auto_clear"
 
 [node name="AutoExpandThinkSetting" parent="SettingPanel/SettingItemsContainer" instance=ExtResource("1_ca3bj")]
 layout_mode = 2
-setting_name = "自动展示思考内容"
+setting_name = "Auto-show thinking content"
 setting_key = "auto_expand_think"
 
 [node name="AutoAddFileRefSetting" parent="SettingPanel/SettingItemsContainer" instance=ExtResource("1_ca3bj")]
 layout_mode = 2
-setting_name = "自动添加引用的文件名称"
+setting_name = "Auto-add referenced file names"
 setting_key = "auto_add_file_ref"
 
 [node name="SendShotCut" parent="SettingPanel/SettingItemsContainer" instance=ExtResource("4_83qt4")]
 layout_mode = 2
-setting_name = "输入框发送快捷键"
+setting_name = "Input box send shortcut"
 setting_key = "send_shortcut"
 
 [node name="SettingNameLabel" parent="SettingPanel/SettingItemsContainer/SendShotCut" index="0"]
-text = "输入框发送快捷键"
+text = "Input box send shortcut"
 
 [node name="OptionButton" parent="SettingPanel/SettingItemsContainer/SendShotCut" index="1"]
-tooltip_text = "选择发送快捷键"
+tooltip_text = "Select send shortcut"
 selected = 1
 item_count = 3
-popup/item_0/text = "不使用快捷键"
+popup/item_0/text = "Do not use shortcut"
 popup/item_1/text = "Enter"
 popup/item_1/id = 1
 popup/item_2/text = "Ctrl + Enter"
@@ -85,7 +85,7 @@ theme_override_constants/margin_bottom = 12
 
 [node name="Label" type="Label" parent="SettingPanel/SettingItemsContainer/MarginContainer2"]
 layout_mode = 2
-text = "模型设置"
+text = "Model Settings"
 label_settings = SubResource("LabelSettings_83qt4")
 
 [node name="ModelSetting" type="VBoxContainer" parent="SettingPanel/SettingItemsContainer"]
@@ -94,8 +94,8 @@ layout_mode = 2
 [node name="SupplierOptionButton" type="Button" parent="SettingPanel/SettingItemsContainer/ModelSetting"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "供应商管理"
-text = "供应商管理"
+tooltip_text = "Supplier Management"
+text = "Supplier Management"
 
 [node name="SupplierList" type="VBoxContainer" parent="SettingPanel/SettingItemsContainer/ModelSetting"]
 unique_name_in_owner = true
@@ -106,7 +106,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxEmpty_c2l6f")
-text = "添加供应商"
+text = "Add Supplier"
 
 [node name="HSeparator2" type="HSeparator" parent="SettingPanel/SettingItemsContainer"]
 layout_mode = 2
@@ -118,7 +118,7 @@ theme_override_constants/margin_bottom = 12
 
 [node name="Label" type="Label" parent="SettingPanel/SettingItemsContainer/MarginContainer3"]
 layout_mode = 2
-text = "角色管理"
+text = "Role Management"
 label_settings = SubResource("LabelSettings_83qt4")
 
 [node name="RoleList" type="VBoxContainer" parent="SettingPanel/SettingItemsContainer"]
@@ -128,9 +128,9 @@ layout_mode = 2
 [node name="AddRoleButton" type="Button" parent="SettingPanel/SettingItemsContainer/RoleList"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "添加新的角色"
+tooltip_text = "Add new role"
 theme_override_styles/focus = SubResource("StyleBoxEmpty_83qt4")
-text = "添加角色"
+text = "Add Role"
 
 [node name="SupplierOptionWindow" parent="." instance=ExtResource("4_k4cyc")]
 visible = false

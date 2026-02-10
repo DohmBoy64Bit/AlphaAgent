@@ -108,7 +108,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "新对话"
+text = "New Chat"
 clip_text = true
 text_overrun_behavior = 3
 
@@ -161,7 +161,7 @@ size_flags_horizontal = 3
 
 [node name="Label" type="Label" parent="HistoryList/Panel/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
-text = "今天"
+text = "Today"
 label_settings = SubResource("LabelSettings_inyv1")
 
 [node name="TodayHistoryContainer" type="VBoxContainer" parent="HistoryList/Panel/MarginContainer/ScrollContainer/VBoxContainer"]
@@ -174,7 +174,7 @@ theme_override_styles/separator = SubResource("StyleBoxLine_r2sb8")
 
 [node name="Label2" type="Label" parent="HistoryList/Panel/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
-text = "昨天"
+text = "Yesterday"
 label_settings = SubResource("LabelSettings_inyv1")
 
 [node name="YestodayHistoryContainer" type="VBoxContainer" parent="HistoryList/Panel/MarginContainer/ScrollContainer/VBoxContainer"]
@@ -187,7 +187,7 @@ theme_override_styles/separator = SubResource("StyleBoxLine_r2sb8")
 
 [node name="Label4" type="Label" parent="HistoryList/Panel/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
-text = "近一周"
+text = "Past Week"
 label_settings = SubResource("LabelSettings_inyv1")
 
 [node name="ToweekHistoryContainer" type="VBoxContainer" parent="HistoryList/Panel/MarginContainer/ScrollContainer/VBoxContainer"]
@@ -200,7 +200,7 @@ theme_override_styles/separator = SubResource("StyleBoxLine_r2sb8")
 
 [node name="Label3" type="Label" parent="HistoryList/Panel/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
-text = "更早之前"
+text = "Earlier"
 label_settings = SubResource("LabelSettings_inyv1")
 
 [node name="AgoHistoryContainer" type="VBoxContainer" parent="HistoryList/Panel/MarginContainer/ScrollContainer/VBoxContainer"]
@@ -211,7 +211,7 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-tooltip_text = "对话历史"
+tooltip_text = "Chat History"
 mouse_default_cursor_shape = 2
 theme = SubResource("Theme_erjd2")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_i5act")

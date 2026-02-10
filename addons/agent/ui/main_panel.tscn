@@ -127,7 +127,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 8
-tooltip_text = "回到对话"
+tooltip_text = "Back to Chat"
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 10
 theme_override_styles/focus = SubResource("StyleBoxEmpty_aabuu")
@@ -153,7 +153,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 8
-tooltip_text = "查看历史记录"
+tooltip_text = "View History"
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 10
 theme_override_styles/focus = SubResource("StyleBoxEmpty_aabuu")
@@ -168,7 +168,7 @@ unique_name_in_owner = true
 self_modulate = Color(0.76862746, 0.76862746, 0.76862746, 1)
 layout_mode = 2
 size_flags_horizontal = 8
-tooltip_text = "创建新对话"
+tooltip_text = "New Chat"
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 10
 theme_override_styles/focus = SubResource("StyleBoxEmpty_n876e")
@@ -181,7 +181,7 @@ icon_alignment = 1
 unique_name_in_owner = true
 self_modulate = Color(0.76862746, 0.76862746, 0.76862746, 1)
 layout_mode = 2
-tooltip_text = "打开帮助"
+tooltip_text = "Open Help"
 mouse_default_cursor_shape = 2
 icon = ExtResource("6_wlmmt")
 flat = true
@@ -191,7 +191,7 @@ icon_alignment = 1
 unique_name_in_owner = true
 self_modulate = Color(0.76862746, 0.76862746, 0.76862746, 1)
 layout_mode = 2
-tooltip_text = "设置"
+tooltip_text = "Settings"
 mouse_default_cursor_shape = 2
 icon = ExtResource("6_cq37x")
 flat = true
@@ -204,7 +204,7 @@ layout_mode = 2
 [node name="SettingTabMemory" type="Button" parent="ScrollContainer/MarginContainer/BackgroundPanelContainer/VBoxContainer/TopBarConrainer/TopBar/Control2/SettingTabs"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "切换到记忆设置"
+tooltip_text = "Switch to Memory Settings"
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
@@ -219,12 +219,12 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_pcyt6")
 toggle_mode = true
 button_pressed = true
 button_group = ExtResource("8_i5act")
-text = " 记忆 "
+text = " Memory "
 
 [node name="SettingTabSetting" type="Button" parent="ScrollContainer/MarginContainer/BackgroundPanelContainer/VBoxContainer/TopBarConrainer/TopBar/Control2/SettingTabs"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "切换到设置"
+tooltip_text = "Switch to Settings"
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
@@ -238,7 +238,7 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_i5act")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_pcyt6")
 toggle_mode = true
 button_group = ExtResource("8_i5act")
-text = " 设置 "
+text = " Settings "
 
 [node name="Containers" type="Control" parent="ScrollContainer/MarginContainer/BackgroundPanelContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -285,9 +285,9 @@ stretch_mode = 5
 
 [node name="Description" type="Label" parent="ScrollContainer/MarginContainer/BackgroundPanelContainer/VBoxContainer/Containers/ChatContainer/WelcomeMessage/PanelContainer/VBoxContainer"]
 layout_mode = 2
-text = "帮助构建游戏项目
-帮助学习Godot插件
-帮助梳理已有功能"
+text = "Help build game projects
+Help learn Godot plugins
+Help organize existing features"
 horizontal_alignment = 1
 
 [node name="MessageContainer" type="ScrollContainer" parent="ScrollContainer/MarginContainer/BackgroundPanelContainer/VBoxContainer/Containers/ChatContainer"]
@@ -346,7 +346,7 @@ self_modulate = Color(0.23921569, 0.43137255, 0.67058825, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-tooltip_text = "打开作者页面"
+tooltip_text = "Open Author Page"
 text = "@moshanzhu"
 underline = 1
 uri = "https://www.moshangzhu.com.cn/"
@@ -356,23 +356,23 @@ self_modulate = Color(0.23921569, 0.43137255, 0.67058825, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-tooltip_text = "打开Alpha爱赞助页面"
-text = "爱赞助链接"
+tooltip_text = "Open Alpha Sponsorship Page"
+text = "Sponsorship Link"
 underline = 1
 uri = "https://azz.ee/godotalphaagent"
 
 [node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/BackgroundPanelContainer/VBoxContainer/BottomMarginContainer/HBoxContainer"]
 self_modulate = Color(0.46666667, 0.46666667, 0.46666667, 1)
 layout_mode = 2
-text = "更多内容，请前往"
+text = "For more content, please go to"
 horizontal_alignment = 1
 
 [node name="LinkButton2" type="LinkButton" parent="ScrollContainer/MarginContainer/BackgroundPanelContainer/VBoxContainer/BottomMarginContainer/HBoxContainer"]
 self_modulate = Color(0.23921569, 0.43137255, 0.67058825, 1)
 layout_mode = 2
 size_flags_vertical = 4
-tooltip_text = "打开Godot新手村页面"
-text = "Alpha官网"
+tooltip_text = "Open Godot Village page"
+text = "Alpha Official Website"
 underline = 1
 uri = "https://godotvillage.github.io/alpha/"
 

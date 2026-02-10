@@ -52,7 +52,7 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-tooltip_text = "展开/收起详情"
+tooltip_text = "Expand/Collapse Details"
 mouse_default_cursor_shape = 2
 toggle_mode = true
 texture_normal = ExtResource("1_dna4v")
@@ -62,20 +62,20 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "默认角色"
+text = "Default Role"
 
 [node name="MoreActionButton" type="MenuButton" parent="VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-tooltip_text = "更多操作"
+tooltip_text = "More Actions"
 mouse_default_cursor_shape = 2
 icon = ExtResource("2_qpv8x")
 item_count = 2
-popup/item_0/text = "编辑"
+popup/item_0/text = "Edit"
 popup/item_0/icon = ExtResource("3_06syx")
 popup/item_0/id = 0
-popup/item_1/text = "删除"
+popup/item_1/text = "Delete"
 popup/item_1/icon = ExtResource("4_4mqmd")
 popup/item_1/id = 1
 
@@ -86,7 +86,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/DetailContainer"]
 layout_mode = 2
-text = "用户提示词"
+text = "User Prompt"
 
 [node name="CustomPrompt" type="Label" parent="VBoxContainer/DetailContainer"]
 unique_name_in_owner = true
@@ -94,14 +94,14 @@ custom_minimum_size = Vector2(0, 65)
 layout_mode = 2
 mouse_filter = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_qpv8x")
-text = "没有用户提示词"
+text = "No user prompt"
 autowrap_mode = 3
 clip_text = true
 text_overrun_behavior = 6
 
 [node name="Label2" type="Label" parent="VBoxContainer/DetailContainer"]
 layout_mode = 2
-text = "可以调用的工具列表"
+text = "Available Tools"
 
 [node name="FunctionCallContainer" type="HFlowContainer" parent="VBoxContainer/DetailContainer"]
 unique_name_in_owner = true

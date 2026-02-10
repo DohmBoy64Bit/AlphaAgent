@@ -1,7 +1,7 @@
 @tool
 extends Window
 
-## 模型管理窗口
+## Model Management Window
 
 signal models_changed
 
@@ -51,7 +51,7 @@ func _clear_edit_fields():
 	model_name_edit.text = ""
 	model_id_edit.text = ""
 	max_tokens_edit.value = 8192
-	thinking_checkbox.button_pressed = false  # OpenAI 默认不支持 thinking
+	thinking_checkbox.button_pressed = false  # OpenAI does not support thinking by default
 
 func _on_save_pressed():
 	var temp_model_info = ModelConfig.ModelInfo.new()
@@ -64,11 +64,11 @@ func _on_save_pressed():
 	temp_model_info.supports_tools = tool_check_box.button_pressed
 
 	if editing_model_id == "":
-		# 添加新模型
+		# Add new model
 		model_manager.add_model(supplier_info.id, temp_model_info)
 		create_model.emit()
 	else:
-		# 更新现有模型
+		# Update existing model
 		model_manager.update_model(supplier_info.id, editing_model_id, temp_model_info)
 
 	models_changed.emit()
@@ -101,21 +101,21 @@ func on_remote_get_models_button_click():
 		"Content-Type: application/json"
 	]
 
-	# 执行一个 GET 请求。以下 URL 会将写入作为 JSON 返回。
+	# Execute a GET request. The following URL will return the result as JSON.
 	var error = remote_get_models_request.request(supplier_info.base_url + "/v1/models", headers)
 	if error != OK:
-		alert("验证失败", "在HTTP请求中发生了一个错误。")
+		alert("Verification Failed", "An error occurred during the HTTP request.")
 		remote_get_models_button.disabled = false
 
 
-# 当 HTTP 请求完成时调用。
+# Called when the HTTP request is completed.
 func _http_request_completed(result, response_code, headers, body):
 	remote_get_models_button.disabled = false
 	var json = JSON.new()
 	json.parse(body.get_string_from_utf8())
 	var response = json.get_data()
 	if response == null:
-		alert("获取失败", "未获得任何模型列表。请检查配置项。")
+		alert("Fetch Failed", "Failed to retrieve any model list. Please check the configuration.")
 	else:
 		remote_get_models_popup_menu.clear()
 		for model in response.data:

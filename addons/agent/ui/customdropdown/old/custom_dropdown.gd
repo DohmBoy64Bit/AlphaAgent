@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 	pass
 	
 
-#切换下拉框展开状态#
+# Toggle dropdown expanded state #
 func change_the_arrowdown():
 	icon_arrowdown_texture_rect.flip_v =! icon_arrowdown_texture_rect.flip_v
 	dropdown_panel_container.visible = ! dropdown_panel_container.visible
@@ -32,7 +32,7 @@ func change_the_arrowdown():
 		#dropdown_panel_container.mouse_filter = MOUSE_FILTER_STOP
 	#print(dropdown_panel_container.mouse_filter)
 
-#选择Aggent#
+# Select Agent #
 func select_agent():
 	if agent_texture_rect.visible == false:
 		agent_texture_rect.visible =! agent_texture_rect.visible
@@ -41,7 +41,7 @@ func select_agent():
 	change_the_arrowdown()
 	check_is_action_mode()
 
-#选择ASK#
+# Select ASK #
 func select_ask():
 	if ask_texture_rect.visible == false:
 		ask_texture_rect.visible =! ask_texture_rect.visible

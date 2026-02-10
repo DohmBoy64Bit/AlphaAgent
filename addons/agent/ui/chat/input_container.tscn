@@ -86,11 +86,11 @@ horizontal_alignment = 1
 [node name="ConfigModelButton" type="Button" parent="VBoxContainer/ConfigModelTip"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "目前没有任何已经启用的模型，
-需要在设置中配置后才能使用"
+tooltip_text = "No models currently enabled.
+You need to configure them in settings before use."
 mouse_default_cursor_shape = 2
 theme_type_variation = &"PrimaryButton"
-text = "配置模型"
+text = "Configure Model"
 
 [node name="InputBox" type="VBoxContainer" parent="VBoxContainer"]
 unique_name_in_owner = true
@@ -104,7 +104,7 @@ size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxEmpty_5v6i3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_cpi8b")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_elhta")
-placeholder_text = "输入问题，或拖拽添加引用。"
+placeholder_text = "Enter question or drag to add references."
 drag_and_drop_selection_enabled = false
 wrap_mode = 1
 scroll_fit_content_height = true
@@ -124,7 +124,7 @@ size_flags_vertical = 4
 [node name="RoleButton" type="OptionButton" parent="VBoxContainer/InputBox/HBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "选择角色"
+tooltip_text = "Select Role"
 theme_override_styles/normal = SubResource("StyleBoxFlat_vh1vc")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_k8r8m")
 
@@ -153,7 +153,7 @@ popup/item_1/id = 1
 [node name="ModelButton" type="OptionButton" parent="VBoxContainer/InputBox/HBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "选择AI模型"
+tooltip_text = "Select AI Model"
 mouse_default_cursor_shape = 2
 theme_override_constants/h_separation = 2
 theme_override_font_sizes/font_size = 14
@@ -165,12 +165,12 @@ fit_to_longest_item = false
 [node name="UseThinking" type="CheckButton" parent="VBoxContainer/InputBox/HBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "是否启用思考"
+tooltip_text = "Enable thinking"
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 14
 theme_override_styles/focus = SubResource("StyleBoxEmpty_xi1dg")
 button_pressed = true
-text = "思考"
+text = "Think"
 flat = true
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/InputBox/HBoxContainer"]
@@ -189,12 +189,12 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-tooltip_text = "清空输入内容"
+tooltip_text = "Clear input"
 mouse_default_cursor_shape = 2
 theme_type_variation = &"FlatButton"
 theme_override_colors/font_color = Color(0.46666667, 0.46666667, 0.46666667, 1)
 theme_override_font_sizes/font_size = 14
-text = "清空"
+text = "Clear"
 flat = true
 
 [node name="SendButton" type="Button" parent="VBoxContainer/InputBox/HBoxContainer/HBoxContainer2"]
@@ -202,11 +202,11 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-tooltip_text = "发送"
+tooltip_text = "Send"
 mouse_default_cursor_shape = 2
 theme_type_variation = &"PrimaryButton"
 theme_override_font_sizes/font_size = 14
-text = "发送"
+text = "Send"
 
 [node name="StopButton" type="Button" parent="VBoxContainer/InputBox/HBoxContainer/HBoxContainer2"]
 unique_name_in_owner = true
@@ -214,11 +214,11 @@ visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-tooltip_text = "停止"
+tooltip_text = "Stop"
 mouse_default_cursor_shape = 2
 theme_type_variation = &"DangerButton"
 theme_override_font_sizes/font_size = 14
-text = "停止"
+text = "Stop"
 
 [connection signal="gui_input" from="VBoxContainer/InputBox/UserInput" to="." method="_on_user_input_gui_input"]
 [connection signal="item_selected" from="VBoxContainer/InputBox/HBoxContainer/HBoxContainer/InputModeSelect" to="." method="_on_input_mode_select_item_selected"]

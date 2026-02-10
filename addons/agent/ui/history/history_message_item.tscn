@@ -86,7 +86,7 @@ label_settings = SubResource("LabelSettings_hd88h")
 [node name="RecoveryButton" type="Button" parent="HBoxContainer/PanelContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "恢复记录"
+tooltip_text = "Restore history"
 mouse_default_cursor_shape = 2
 theme_override_styles/focus = SubResource("StyleBoxEmpty_udg46")
 flat = true
@@ -117,7 +117,7 @@ stretch_mode = 5
 [node name="DeleteButton" type="Button" parent="HBoxContainer/ButtonContainer/PanelContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "删除记录"
+tooltip_text = "Delete history"
 mouse_default_cursor_shape = 2
 theme_override_styles/focus = SubResource("StyleBoxEmpty_udg46")
 flat = true

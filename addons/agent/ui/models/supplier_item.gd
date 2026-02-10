@@ -80,14 +80,14 @@ func on_click_save_button():
 	supplier_info.provider = ProviderConfig[supplier_api_type.get_selected_id()]["provider"]
 	if AlphaAgentPlugin.global_setting.model_manager.get_supplier_by_id(supplier_info.id) == null:
 		AlphaAgentPlugin.global_setting.model_manager.add_supplier(supplier_info)
-		alert("新建成功", "新建成功，请回到对话页面使用")
+		alert("Creation Successful", "Creation successful, please return to the chat page to use it")
 	else:
 		AlphaAgentPlugin.global_setting.model_manager.update_supplier(supplier_info.id, supplier_info)
 		var singleton = AlphaAgentSingleton.get_instance()
 		singleton.models_changed.emit()
 
 		save.emit()
-		alert("保存成功", "保存成功，请回到对话页面使用")
+		alert("Save Successful", "Save successful, please return to the chat page to use it")
 
 
 func refresh_setting_model_list():
@@ -131,19 +131,19 @@ func init_edit_fields():
 	supplier_api_type_tips.visible = supplier_api_type.get_item_index(supplier_api_type.get_selected_id()) == 0
 
 
-# 打开模型管理窗口
+# Open model management window
 func on_click_edit_model_button(model_info: ModelConfig.ModelInfo = null):
 	model_manager_window = MODEL_MANAGER.instantiate()
 	get_tree().root.add_child(model_manager_window)
 	model_manager_window.set_supplier_info(supplier_info)
 	model_manager_window.set_edit_model(model_info)
 
-	# 绑定信号，当修改模型后，触发全局模型变化信号
+	# Bind signals, trigger global model change signal after modifying the model
 	var singleton = AlphaAgentSingleton.get_instance()
 	model_manager_window.models_changed.connect(singleton.models_changed.emit)
 	model_manager_window.create_model.connect(on_create_model)
 	model_manager_window.popup_centered(Vector2i(600, 500))
-	# 当窗口关闭时，销毁
+	# Destroy when the window is closed
 	model_manager_window.close_requested.connect(func():
 		model_manager_window.queue_free()
 	)
@@ -163,7 +163,7 @@ func _update_default_api_base(provider_index: int):
 		2: # Ollama
 			supplier_base_url.text = "http://localhost:11434"
 			supplier_secret_key.text = ""
-			supplier_secret_key.placeholder_text = "Ollama 不需要 API Key"
+			supplier_secret_key.placeholder_text = "Ollama does not require an API Key"
 
 func update_current_model():
 	if supplier_info.id == AlphaAgentPlugin.global_setting.model_manager.current_supplier_id:
@@ -190,23 +190,23 @@ func on_check_model_button_click():
 		"Content-Type: application/json"
 	]
 
-	# 执行一个 GET 请求。以下 URL 会将写入作为 JSON 返回。
+	# Execute a GET request. The following URL will return the result as JSON.
 	var error = check_supplier_request.request(supplier_base_url.text + "/v1/models", headers)
 	if error != OK:
-		alert("验证失败", "在HTTP请求中发生了一个错误。")
+		alert("Verification Failed", "An error occurred during the HTTP request.")
 		check_model_button.disabled = false
 
 
-# 当 HTTP 请求完成时调用。
+# Called when the HTTP request is completed.
 func _http_request_completed(result, response_code, headers, body):
 	check_model_button.disabled = false
 	var json = JSON.new()
 	json.parse(body.get_string_from_utf8())
 	var response = json.get_data()
 	if response == null:
-		alert("验证失败", "未获得任何模型列表。请检查配置项。")
+		alert("Verification Failed", "Failed to retrieve any model list. Please check the configuration.")
 	else:
-		alert("验证成功", "该供应商验证成功，可以正常使用")
+		alert("Verification Successful", "The supplier has been verified successfully and can be used normally")
 
 func alert(title, text):
 	var dialog = AcceptDialog.new()

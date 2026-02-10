@@ -42,7 +42,7 @@ size_flags_horizontal = 3
 
 [node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
-text = "角色名称"
+text = "Role Name"
 
 [node name="RoleNameEdit" type="LineEdit" parent="Control/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -50,17 +50,17 @@ layout_mode = 2
 
 [node name="Label2" type="Label" parent="Control/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
-text = "角色提示词"
+text = "Role Prompt"
 
 [node name="PromptEdit" type="TextEdit" parent="Control/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-placeholder_text = "请输入自定义的角色提示词"
+placeholder_text = "Please enter custom role prompt"
 
 [node name="Label3" type="Label" parent="Control/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
-text = "可使用的工具列表"
+text = "Available Tools"
 
 [node name="EditFunctionContainer" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -73,20 +73,20 @@ alignment = 2
 [node name="CancelButton" type="Button" parent="Control/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "取消"
+tooltip_text = "Cancel"
 theme_type_variation = &"SecondaryButton"
-text = "取消"
+text = "Cancel"
 
 [node name="CreateButton" type="Button" parent="Control/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "创建角色"
+tooltip_text = "Create Role"
 theme_type_variation = &"PrimaryButton"
-text = "确认创建"
+text = "Confirm Create"
 
 [node name="UpdateButton" type="Button" parent="Control/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "确认编辑角色"
+tooltip_text = "Confirm editing role"
 theme_type_variation = &"PrimaryButton"
-text = "确认编辑"
+text = "Confirm Edit"

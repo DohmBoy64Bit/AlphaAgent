@@ -114,7 +114,7 @@ theme_override_constants/separation = 4
 [node name="ThinkingLabel" type="Label" parent="VBoxContainer/ContentContainer/ThinkContainer/ThinkTimePanel/MarginContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "思考中"
+text = "Thinking"
 
 [node name="ThinkingTimeLabel" type="Label" parent="VBoxContainer/ContentContainer/ThinkContainer/ThinkTimePanel/MarginContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -133,7 +133,7 @@ flip_v = true
 [node name="ExpandButton" type="Button" parent="VBoxContainer/ContentContainer/ThinkContainer/ThinkTimePanel"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "展开"
+tooltip_text = "Expand"
 mouse_default_cursor_shape = 2
 theme_override_styles/focus = SubResource("StyleBoxEmpty_nnls0")
 toggle_mode = true
@@ -249,7 +249,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="VBoxContainer/FinishMessage/SuccessMessage"]
 layout_mode = 2
-text = "对话已完成"
+text = "Conversation completed"
 label_settings = SubResource("LabelSettings_hhdjy")
 
 [node name="StopMessage" type="HBoxContainer" parent="VBoxContainer/FinishMessage"]
@@ -267,7 +267,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="VBoxContainer/FinishMessage/StopMessage"]
 layout_mode = 2
-text = "对话已终止"
+text = "Conversation terminated"
 label_settings = SubResource("LabelSettings_hhdjy")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/FinishMessage"]
@@ -278,7 +278,7 @@ size_flags_horizontal = 10
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 20)
 layout_mode = 2
-tooltip_text = "复制到剪切板"
+tooltip_text = "Copy to clipboard"
 mouse_default_cursor_shape = 2
 theme_override_colors/icon_normal_color = Color(0.5568628, 0.5568628, 0.5568628, 1)
 theme_override_colors/icon_focus_color = Color(0.5568628, 0.5568628, 0.5568628, 1)
@@ -294,7 +294,7 @@ expand_icon = true
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 20)
 layout_mode = 2
-tooltip_text = "重新发送"
+tooltip_text = "Resend"
 mouse_default_cursor_shape = 2
 theme_override_colors/icon_normal_color = Color(0.5568628, 0.5568628, 0.5568628, 1)
 theme_override_colors/icon_focus_color = Color(0.5568628, 0.5568628, 0.5568628, 1)

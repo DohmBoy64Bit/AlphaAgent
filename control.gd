@@ -4,10 +4,10 @@ class_name VOptionButton
 
 @onready var menu_button: Button = $MenuButton
 
-# 直接使用text属性，不需要幕后变量
+# Use text property directly, no hidden variable needed
 @export_multiline var text: String = "":
 	set(value):
-		text = value  # 直接设置text
+		text = value  # Set text directly
 		_update_button_text()
 	get:
 		return text
@@ -15,9 +15,9 @@ class_name VOptionButton
 func _ready() -> void:
 	_update_button_text()
 
-# 更新按钮文本的辅助函数
+# Helper function to update button text
 func _update_button_text():
-	# 确保menu_button已就绪
+	# Ensure menu_button is ready
 	if menu_button == null:
 		menu_button = get_node_or_null("MenuButton")
 	
@@ -26,7 +26,7 @@ func _update_button_text():
 
 
 
-# 确保在编辑器中有正确的属性显示
+# Ensure correct property display in editor
 #func _get_property_list():
 	#var properties = []
 	#properties.append({

@@ -53,7 +53,7 @@ var messages: Array[Dictionary] = []
 var current_message_item: AgentChatMessageItem = null
 var current_message: String = ""
 var current_think: String = ""
-var current_title = "新对话":
+var current_title = "New Chat":
 	set(val):
 		current_title = val
 		history_and_title.set_title(current_title)
@@ -63,22 +63,22 @@ var current_time: String = ""
 var current_history_item: AgentHistoryAndTitle.HistoryItem = null
 var current_random_message_id: String = ""
 
-# 当前使用的聊天流客户端
+# Currently used chat stream client
 var current_chat_stream = null
 var current_title_chat = null
 
 func _ready() -> void:
 	show_container(chat_container)
-	# 等待插件实例可用后再连接信号
+	# Wait for plugin instance to be available before connecting signals
 	_connect_plugin_signals()
-	# 展示欢迎语
+	# Show welcome message
 	welcome_message.show()
 	message_container.hide()
 
-	# 初始化模型选择
+	# Initialize model selection
 	_init_model_selector()
 
-	# 初始化角色选择
+	# Initialize role selection
 	_init_role_selector()
 
 	back_chat_button.pressed.connect(on_click_back_chat_button)
@@ -99,14 +99,14 @@ func _ready() -> void:
 	setting_tab_memory.pressed.connect(func(): show_container(memory_container))
 	setting_tab_setting.pressed.connect(func(): show_container(setting_container))
 
-# 连接插件信号（使用单例，始终可用）
+# Connect plugin signals (using singleton, always available)
 func _connect_plugin_signals():
 	var singleton = AlphaAgentSingleton.get_instance()
 	singleton.update_plan_list.connect(on_update_plan_list)
 	singleton.models_changed.connect(_on_models_changed)
 	singleton.roles_changed.connect(_on_roles_changed)
 
-# 初始化模型选择器
+# Initialize model selector
 func _init_model_selector():
 	await AlphaAgentPlugin.wait_for_scene_tree_frame()
 	var model_manager = AlphaAgentPlugin.global_setting.model_manager
@@ -116,7 +116,7 @@ func _init_model_selector():
 	var current_model = model_manager.get_current_model()
 	var current_model_name = current_model.name if current_model else "Agent"
 
-	# 更新输入容器中的模型选择器
+	# Update model selector in input container
 	input_container.update_model_selector(
 		model_manager.suppliers,
 		model_manager.current_model_id,
@@ -135,7 +135,7 @@ func _init_role_selector():
 		current_role_id
 	)
 
-# 模型选择回调
+# Model selection callback
 func _on_model_selected(supplier_id: String, model_id: String):
 	var model_manager = AlphaAgentPlugin.global_setting.model_manager
 	if model_manager == null:
@@ -143,11 +143,11 @@ func _on_model_selected(supplier_id: String, model_id: String):
 
 	model_manager.set_current_model(supplier_id, model_id)
 
-	# 更新输入容器的模型选择器显示
+	# Update model selector display in input container
 	_init_model_selector()
 
 
-# 模型配置变更回调
+# Model configuration change callback
 func _on_models_changed():
 	_init_model_selector()
 
@@ -159,7 +159,7 @@ func reset_message_info():
 	current_think = ""
 	current_message = ""
 
-# 初始化消息列表，添加系统提示词
+# Initialize message list, add system prompt
 func init_message_list():
 	CONFIG = load("uid://b4bcww0bmnxt0")
 	var current_role = AlphaAgentPlugin.global_setting.role_manager.get_current_role()
@@ -169,7 +169,7 @@ func init_message_list():
 			"content": CONFIG.system_prompt.format({
 				"project_memory": ''.join(AlphaAgentPlugin.project_memory.map(func(m): return "-" + m + "\n")),
 				"global_memory": ''.join(AlphaAgentPlugin.global_memory.map(func(m): return "-" + m + "\n")),
-				"role_prompt": current_role.prompt if current_role else "无"
+				"role_prompt": current_role.prompt if current_role else "None"
 			}),
 			"id": generate_random_string(16)
 		}
@@ -202,11 +202,11 @@ func send_messages():
 	var use_thinking = input_container.get_use_thinking()
 	var model_manager = AlphaAgentPlugin.global_setting.model_manager
 
-	# 使用模型配置的max_tokens 和 thinking
+	# Use model configuration max_tokens and thinking
 	if model_manager:
 		var supplier = model_manager.get_current_supplier()
 		var model = model_manager.get_current_model()
-		# 生成模型节点
+		# Generate model node
 		if supplier.provider == "ollama":
 			current_chat_stream = OllamaChatStream.new()
 			current_title_chat = OllamaChat.new()
@@ -216,9 +216,9 @@ func send_messages():
 			current_chat_stream.secret_key = supplier.api_key
 			current_title_chat.secret_key = supplier.api_key
 		else:
-			printerr("不支持的供应商：", supplier.to_dict())
+			printerr("Unsupported provider: ", supplier.to_dict())
 
-		# 设置属性
+		# Set properties
 		current_chat_stream.api_base = supplier.base_url
 		current_chat_stream.model_name = model.model_name
 		current_chat_stream.max_tokens = model.max_tokens
@@ -229,10 +229,10 @@ func send_messages():
 		current_title_chat.max_tokens = model.max_tokens
 
 	else:
-		printerr("无法获取model_manager，请检查")
+		printerr("Failed to get model_manager, please check")
 		return
 
-	# 绑定模型事件
+	# Bind model events
 	current_chat_stream.think.connect(on_agent_think)
 	current_chat_stream.message.connect(on_agent_message)
 	current_chat_stream.use_tool.connect(on_use_tool)
@@ -245,20 +245,20 @@ func send_messages():
 	chat_models.add_child(current_chat_stream)
 	chat_models.add_child(current_title_chat)
 
-	# 根据角色设置工具列表
+	# Set tools list based on role
 	var role_manager = AlphaAgentPlugin.global_setting.role_manager
 	if role_manager:
 		var role = role_manager.get_current_role()
 		if role:
 			current_chat_stream.tools = tools.get_filtered_tools_list(role.tools)
 		else:
-			# 没有角色时，默认使用所有工具
+			# When no role, default to all tools
 			current_chat_stream.tools = tools.get_tools_list()
 
 	current_random_message_id = generate_random_string(16)
 	current_message_item = MESSAGE_ITEM.instantiate() as AgentChatMessageItem
-	# 始终根据用户选择的 use_thinking 来设置 show_think
-	# 如果模型不支持 thinking，后续会在 on_agent_think 中跳过更新
+	# Always set show_think based on user selected use_thinking
+	# If model doesn't support thinking, skip update in on_agent_think later
 	current_message_item.message_id = current_random_message_id
 	current_message_item.show_think = use_thinking
 	message_list.add_child(current_message_item)
@@ -267,13 +267,13 @@ func send_messages():
 	scroll_message_container_to_bottom()
 
 func on_agent_think(think: String):
-	# 检查模型是否支持 thinking
+	# Check if model supports thinking
 	if think != "":
 		var model_manager = AlphaAgentPlugin.global_setting.model_manager
 		var model = model_manager.get_current_model() if model_manager else null
 		var model_supports_thinking = model.supports_thinking if model else false
 
-		# 只有模型支持 thinking 时才更新 thinking 内容
+		# Update thinking content only if model supports thinking
 		if model_supports_thinking:
 			current_think += think
 			current_message_item.update_think_content(current_think)
@@ -295,9 +295,9 @@ func on_response_use_tool():
 	scroll_message_container_to_bottom()
 
 func on_use_tool(tool_calls: Array):
-	# 兼容两种ToolCallsInfo类型
+	# Compatible with two ToolCallsInfo types
 	current_message_item.used_tools(tool_calls)
-	# 存储调用工具信息
+	# Store called tool information
 	messages.push_back({
 		"role": "assistant",
 		"content": null,
@@ -338,7 +338,7 @@ func on_use_tool(tool_calls: Array):
 	history_and_title.update_history(current_id, current_history_item)
 
 func on_generate_error(error_info: Dictionary):
-	#printerr("发生错误")
+	#printerr("An error occurred")
 	printerr(error_info.error_msg)
 	printerr(error_info.data)
 	#current_message_item.update_think_content(current_think, false)
@@ -366,7 +366,7 @@ func clear():
 	reset_message_info()
 
 	first_chat = true
-	current_title = "新对话"
+	current_title = "New Chat"
 	current_id = ""
 	current_time = ""
 	current_history_item = null
@@ -417,7 +417,7 @@ func on_agent_finish(finish_reason: String, total_tokens: float):
 			{
 				"role": "system",
 			"content": """\
-你是一个标题生成专家，你需要根据给你的AI交互的对话内容，生成一个内容总结出的标题，要求不能有符号和emoji，标题应简短易读，清晰明确。
+You are a title generation expert. You need to generate a summary title based on the provided AI interaction conversation content. Requirements: no symbols or emojis, the title should be short, readable, clear, and concise.
 			"""
 			},
 			{
@@ -438,7 +438,7 @@ func on_agent_finish(finish_reason: String, total_tokens: float):
 
 func on_title_generate_finish(message: String, _think_msg: String):
 	current_title = message
-	#print("标题是 ", current_title)
+	#print("Title is ", current_title)
 	first_chat = false
 	if current_history_item:
 		current_history_item.title = current_title
@@ -446,7 +446,7 @@ func on_title_generate_finish(message: String, _think_msg: String):
 
 	current_title_chat.queue_free()
 
-# 生成随机字符串函数
+# Random string generation function
 func generate_random_string(length: int) -> String:
 	var characters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 	var result = ""
@@ -479,7 +479,7 @@ func on_recovery_history(history_item: AgentHistoryAndTitle.HistoryItem):
 			continue
 		if message.role != "tool":
 			message_item = MESSAGE_ITEM.instantiate()
-			# 根据历史记录中的 use_thinking 设置 show_think
+			# Set show_think based on use_thinking in history
 			message_item.show_think = history_item.use_thinking
 			message_list.add_child(message_item)
 
@@ -491,7 +491,7 @@ func on_recovery_history(history_item: AgentHistoryAndTitle.HistoryItem):
 			if message.has("tool_calls"):
 				var tool_call_array: Array = []
 				for tool_call in message.tool_calls:
-					# 根据当前 chat_stream 类型创建对应的 ToolCallsInfo
+					# Create corresponding ToolCallsInfo based on current chat_stream type
 					var tool_call_info
 					tool_call_info = AgentModelUtils.ToolCallsInfo.new()
 					tool_call_info.id = tool_call.get("id")
@@ -519,7 +519,7 @@ func show_help_window():
 		help_window = Window.new()
 		var help = HELP.instantiate()
 		help_window.add_child(help)
-		help_window.title = "Alpha 帮助"
+		help_window.title = "Alpha Help"
 		get_tree().root.add_child(help_window)
 		help_window.popup_centered(Vector2(1152, 648))
 		help_window.close_requested.connect(help_window.hide)
@@ -610,7 +610,7 @@ func on_copy_output_message(message_item_node: AgentChatMessageItem):
 		var message_item = message_list.get_child(i) as AgentChatMessageItem
 		if message_item.message_type == AgentChatMessageItem.MessageType.AssistantMessage:
 			assistant_result.push_back(message_item.message_content.text)
-			print("复制成功")
+			print("Copy successful")
 
 	DisplayServer.clipboard_set("\n".join(assistant_result))
 

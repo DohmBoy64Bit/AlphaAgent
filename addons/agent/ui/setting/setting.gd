@@ -17,7 +17,7 @@ const SUPPLIER_ITEM = preload("uid://cktcl3yjma34l")
 const SETTING_ROLE_ITEM = preload("uid://dwlfm5aqjw7f4")
 const EDIT_ROLE_WINDOW = preload("uid://cx0yeuxsc2kui")
 
-# 添加新节点后需要在这里注册
+# Need to register here after adding a new node
 @onready var setting_item_nodes = [
 	auto_clear_setting,
 	auto_expand_think_setting,
@@ -92,7 +92,7 @@ func on_click_add_role_button():
 	get_tree().root.add_child(edit_role_window)
 	edit_role_window.set_role_info(AgentRoleConfig.RoleInfo.new())
 	edit_role_window.popup_centered()
-	edit_role_window.title = "添加角色"
+	edit_role_window.title = "Add Role"
 	edit_role_window.edit_role_node = null
 	edit_role_window.set_window_mode(AgentEditRoleWindow.WindowMode.Create)
 	edit_role_window.created.connect(on_create_role_window_created, CONNECT_ONE_SHOT)

@@ -38,7 +38,7 @@ func set_role_info(role_info: AgentRoleConfig.RoleInfo):
 func init_function_list():
 	var singleton = AlphaAgentSingleton.get_instance()
 	if singleton.main_panel == null:
-		push_error("主面板未初始化")
+		push_error("Main panel not initialized")
 		return
 	var function_name_list = singleton.main_panel.tools.get_function_name_list().keys()
 	for function_name in function_name_list:

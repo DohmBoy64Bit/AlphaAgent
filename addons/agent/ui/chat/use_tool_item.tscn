@@ -34,7 +34,7 @@ layout_mode = 2
 [node name="TitleLabel" type="Button" parent="VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "查看详情"
+tooltip_text = "View details"
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_0ht4p")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_0ht4p")
@@ -52,7 +52,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/DetailContainer"]
 layout_mode = 2
-text = "请求工具参数"
+text = "Request tool parameters"
 label_settings = SubResource("LabelSettings_dv7ai")
 
 [node name="ToolRequest" type="TextEdit" parent="VBoxContainer/DetailContainer"]
@@ -67,7 +67,7 @@ scroll_fit_content_height = true
 
 [node name="Label2" type="Label" parent="VBoxContainer/DetailContainer"]
 layout_mode = 2
-text = "返回工具结果"
+text = "Return tool result"
 label_settings = SubResource("LabelSettings_dv7ai")
 
 [node name="ToolResponse" type="TextEdit" parent="VBoxContainer/DetailContainer"]

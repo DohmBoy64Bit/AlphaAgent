@@ -36,15 +36,15 @@ var menu_list_type: MenuListType = MenuListType.None
 var command_list = [
 	{
 		"command": "/memory",
-		"description": "管理记忆"
+		"description": "Manage memory"
 	},
 	{
 		"command": "/help",
-		"description": "帮助"
+		"description": "Help"
 	},
 	{
 		"command": "/setting",
-		"description": "显示设置"
+		"description": "Show settings"
 	}
 ]
 
@@ -72,7 +72,7 @@ func _ready() -> void:
 	#custom_dropdown.is_action_mode.connect(update_user_input_placeholder)
 	config_model_button.pressed.connect(show_setting.emit)
 
-	# 初始化模型选择器
+	# Initialize model selector
 	if model_button:
 		model_button.item_selected.connect(_on_model_selected)
 
@@ -85,7 +85,7 @@ func _ready() -> void:
 		user_input_drop_data
 	)
 
-# 更新模型选择器
+# Update model selector
 func update_model_selector(suppliers: Array, current_model_id: String, current_model_name: String):
 	if not model_button:
 		return
@@ -100,10 +100,10 @@ func update_model_selector(suppliers: Array, current_model_id: String, current_m
 		var models = supplier.models.filter(func(m): return m.active)
 		if models.size() == 0:
 			continue
-		# 添加分隔符根据供应商分组
+		# Add separator to group by supplier
 		model_button.add_separator(supplier.name)
 		idx += 1
-		# 添加模型
+		# Add model
 		for model in models:
 			model_button.add_item(model.name)
 			if model.id == current_model_id:
@@ -121,10 +121,10 @@ func update_model_selector(suppliers: Array, current_model_id: String, current_m
 		input_box.show()
 		config_model_tip.hide()
 
-		# 设置当前选中的模型
+		# Set currently selected model
 		model_button.selected = current_idx
 
-# 模型选择回调
+# Model selection callback
 func _on_model_selected(idx: int):
 	var model_manager = AlphaAgentPlugin.global_setting.model_manager
 	if not model_manager:
@@ -158,12 +158,12 @@ func _on_role_selected(idx: int):
 	var role_id = role_id_list[idx]
 	role_manager.set_current_role(role_id)
 
-## 是否可以将数据拖放到输入框
+## Whether data can be dropped into the input box
 func user_input_can_drop (at_position: Vector2, data: Variant):
 	var allow_types = ['files', "files_and_dirs", 'nodes', 'script_list_element', 'shader_list_element']
 	return allow_types.find(data.type) != -1
 
-## 将数据拖放到输入框后处理数据
+## Process data after dropping into input box
 func user_input_drop_data(at_position: Vector2, data: Variant):
 	var info_list = reference_list.get_children().map(func(node): return node.info)
 	match data.type:
@@ -252,10 +252,10 @@ func user_input_drop_data(at_position: Vector2, data: Variant):
 			if AlphaAgentPlugin.global_setting.auto_add_file_ref:
 				user_input.insert_text_at_caret(file.get_file() + " ")
 		"shader_list_element":
-			print("暂时不支持拖拽shader，请从文件系统中拖入。")
+			print("Dragging shaders is not supported yet, please drag from the file system.")
 			pass
 
-# 完全初始化输入框
+# Fully initialize input box
 func init():
 	user_input.text = ""
 	usage_label.text = ""
@@ -265,35 +265,35 @@ func init():
 	input_menu_list.hide()
 	role_button.disabled = false
 
-## 清空引用列表
+## Clear reference list
 func clear_reference_list():
 	var ref_count = reference_list.get_child_count()
 	for i in ref_count:
 		reference_list.get_child(ref_count - i - 1).queue_free()
 
-## 清空内容
+## Clear content
 func on_click_clear_button():
 	user_input.text = ""
 	clear_reference_list()
 
-## 发送信息
+## Send message
 func on_click_send_message():
 	var message_text = user_input.text
 
-	# 检查是否为命令
+	# Check if it's a command
 	if message_text.begins_with("/"):
 		var command_parts = message_text.split(" ", false, 2)
 		var command = command_parts[0]
 		var args = command_parts.slice(1) if command_parts.size() > 1 else []
 
-		# 处理命令逻辑
+		# Process command logic
 		handle_command(command, args)
 		return
 
 	if AlphaAgentPlugin.global_setting.auto_clear:
 		init()
 
-	# 正常消息处理
+	# Normal message processing
 	self.disable = true
 	role_button.disabled = true
 
@@ -303,23 +303,23 @@ func on_click_send_message():
 	var info_list_string = JSON.stringify(info_list)
 	send_message.emit({
 		"role": "user",
-		"content": "用户输入的内容：" + message_text + "\n引用的内容信息：" + info_list_string
+		"content": "User input: " + message_text + "\nReferenced info: " + info_list_string
 	}, message_text)
 
 
-## 处理命令
+## Handle command
 func handle_command(command: String, args: PackedStringArray):
-	#print("执行命令: ", command, " 参数: ", args)
+	#print("Executing command: ", command, " Args: ", args)
 	match command:
 		"/memory":
 			if args.size() == 0:
-				# 执行默认memory操作
+				# Execute default memory operation
 				show_memory.emit()
 				init()
 			elif args[0] == "project":
-				# 执行memory project操作
+				# Execute memory project operation
 				if args.size() == 2:
-					#print("执行memory project命令")
+					#print("Executing memory project command")
 					var CONFIG : AgentConfig = load("uid://b4bcww0bmnxt0")
 					CONFIG.memory.push_back(args[1])
 					ResourceSaver.save(CONFIG, "uid://b4bcww0bmnxt0")
@@ -349,7 +349,7 @@ func handle_command(command: String, args: PackedStringArray):
 			show_setting.emit()
 			init()
 		_:
-			print("未知命令: ", command)
+			print("Unknown command: ", command)
 
 func set_usage_label(total_tokens: float, max_content_length: float):
 	usage_label.text = "%.2f" % (total_tokens / (max_content_length * 1024)) + "%"
@@ -387,7 +387,7 @@ func _on_user_input_gui_input(event: InputEvent) -> void:
 		return
 	var send_shortcut = AlphaAgentPlugin.global_setting.send_shortcut
 	if event is InputEventKey:
-		# 普通enter键
+		# Regular Enter key
 		if event.keycode == KEY_ENTER and \
 			not event.alt_pressed and \
 			not event.shift_pressed and \
@@ -403,7 +403,7 @@ func _on_user_input_gui_input(event: InputEvent) -> void:
 			elif send_shortcut == AlphaAgentPlugin.SendShotcut.CtrlEnter:
 				user_input.insert_text_at_caret("\n")
 
-		# ctrl+enter键 发送消息
+		# Ctrl+Enter to send message
 		if event.is_command_or_control_pressed() and \
 			not event.alt_pressed and \
 			not event.shift_pressed and \
