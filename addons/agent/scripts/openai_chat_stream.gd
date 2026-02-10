@@ -2,64 +2,64 @@
 class_name OpenAIChatStream
 extends Node
 
-## 通用的OpenAI规范流式聊天客户端，支持所有兼容OpenAI API的服务
+## Generic OpenAI-compliant streaming chat client, supports all OpenAI-compatible services
 
-## API基础URL
+## API Base URL
 @export var api_base: String = "https://api.openai.com"
-## API密钥
+## API Secret Key
 @export var secret_key: String = ''
-## 模型名称
+## Model Name
 @export var model_name: String = "gpt-3.5-turbo"
-## 是否使用深度思考（DeepSeek专用）
+## Whether to use deep thinking (DeepSeek specific)
 @export var use_thinking: bool = false
-## 温度值，越高输出越随机，默认为1
+## Temperature, higher values result in more random output, default is 1
 @export_range(0.0, 2.0, 0.1) var temperature: float = 1.0
-## 为正数时降低模型重复相同内容的可能性
+## Positive values reduce the likelihood of the model repeating the same content
 @export_range(-2.0, 2.0, 0.1) var frequency_penalty: float = 0
-## 为正数时增加模型谈论新主题的可能性
+## Positive values increase the likelihood of the model talking about new topics
 @export_range(-2.0, 2.0, 0.1) var presence_penalty: float = 0
-## 最大输出长度
+## Maximum output length
 @export var max_tokens: int = 4096
-## 是否输出调试日志
+## Whether to output debug logs
 @export var print_log: bool = false
-## 可以供模型调用的工具
+## Tools available for the model to call
 @export var tools: Array = []
-## 提供商类型（用于特殊处理）
+## Provider type (for special processing)
 @export var provider: String = "openai"
 
-## 返回正文
+## Normal message signal
 signal message(msg: String)
-## 返回思考内容（DeepSeek专用）
+## Thinking content signal (DeepSeek specific)
 signal think(msg: String)
-## 返回结束
+## Generation finish signal
 signal generate_finish(finish_reason: String, total_tokens: float)
-## 使用工具
+## Use tool signal
 signal use_tool(tool_calls: Array[AgentModelUtils.ToolCallsInfo])
-## 正在返回使用工具请求
+## Returning tool use request signal
 signal response_use_tool
-## 失败
+## Error signal
 signal error(error_info: Dictionary)
 
 var tool_calls: Array[AgentModelUtils.ToolCallsInfo] = []
 
-## 发送请求的http客户端
+## HTTPClient for sending requests
 @onready var http_client: HTTPClient = HTTPClient.new()
 
 var generatting: bool = false
 
-## 发送请求
+## Send request
 func post_message(messages: Array[Dictionary]):
 	tool_calls = []
-	if print_log: print("请求消息列表: ", messages)
+	if print_log: print("Request message list: ", messages)
 
-	# 准备请求头
+	# Prepare request headers
 	var headers = [
 		"Accept: application/json",
 		"Authorization: Bearer %s" % secret_key,
 		"Content-Type: application/json"
 	]
 
-	# 准备请求体
+	# Prepare request body
 	var request_data = {
 		"messages": messages,
 		"model": model_name,
@@ -76,7 +76,7 @@ func post_message(messages: Array[Dictionary]):
 
 	var request_body = JSON.stringify(request_data)
 
-	if print_log: print("请求消息数据体: ", request_body)
+	if print_log: print("Request body: ", request_body)
 
 	# 解析API URL
 	var url_parts = api_base.replace("https://", "").replace("http://", "").split("/", false, 1)

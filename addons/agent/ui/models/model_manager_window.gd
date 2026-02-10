@@ -59,7 +59,7 @@ func _on_save_pressed():
 	temp_model_info.model_name = model_id_edit.text
 	temp_model_info.max_tokens = int(max_tokens_edit.value)
 	temp_model_info.supplier_id = supplier_info.id
-	# 从复选框读取是否支持 thinking
+	# Read thinking support from checkbox
 	temp_model_info.supports_thinking = thinking_checkbox.button_pressed
 	temp_model_info.supports_tools = tool_check_box.button_pressed
 

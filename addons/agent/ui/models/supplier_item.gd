@@ -13,7 +13,7 @@ extends PanelContainer
 @onready var remove_supplier_button: Button = %RemoveSupplierButton
 @onready var check_supplier_request: HTTPRequest = $CheckSupplierRequest
 
-# 编辑相关
+# Editing related
 @onready var supplier_name: LineEdit = %SupplierName
 @onready var supplier_api_type: OptionButton = %SupplierAPIType
 @onready var supplier_base_url: LineEdit = %SupplierBaseURL

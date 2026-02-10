@@ -2,35 +2,35 @@
 class_name OpenAIChat
 extends Node
 
-## 通用的OpenAI规范非流式聊天客户端
+## Generic OpenAI-compliant non-streaming chat client
 
-## API基础URL
+## API Base URL
 @export var api_base: String = "https://api.openai.com"
-## API密钥
+## API Secret Key
 @export var secret_key: String = ''
-## 模型名称
+## Model Name
 @export var model_name: String = "gpt-3.5-turbo"
-## 是否使用深度思考（DeepSeek专用）
+## Whether to use deep thinking (DeepSeek specific)
 @export var use_thinking: bool = false
-## 温度值，越高输出越随机，默认为1
+## Temperature, higher values result in more random output, default is 1
 @export_range(0.0, 2.0, 0.1) var temperature: float = 1.0
-## 为正数时降低模型重复相同内容的可能性
+## Positive values reduce the likelihood of the model repeating the same content
 @export_range(-2.0, 2.0, 0.1) var frequency_penalty: float = 0
-## 为正数时增加模型谈论新主题的可能性
+## Positive values increase the likelihood of the model talking about new topics
 @export_range(-2.0, 2.0, 0.1) var presence_penalty: float = 0
-## 最大输出长度
+## Maximum output length
 @export var max_tokens: int = 8192
-## 输出内容的类型
+## Response format type
 @export_enum("text", "json_object") var response_format: String = "text"
-## 提供商类型
+## Provider type
 @export var provider: String = "openai"
 
-## 生成结束信号
+## Signal emitted when generation is finished
 signal generate_finish(msg: String, think_msg: String)
 
-## 发送请求的HTTPRequest节点
+## HTTPRequest node for sending requests
 var http_request: HTTPRequest = null
-## 是否在生成中
+## Whether generation is in progress
 var generatting: bool = false
 
 func _ready() -> void:
@@ -38,16 +38,16 @@ func _ready() -> void:
 	add_child(node)
 	http_request = node
 
-## 发送请求
+## Send request
 func post_message(messages: Array[Dictionary]):
-	# 准备请求头
+	# Prepare request headers
 	var headers = [
 		"Accept: application/json",
 		"Authorization: Bearer %s" % secret_key,
 		"Content-Type: application/json"
 	]
 
-	# 准备请求体
+	# Prepare request body
 	var model = model_name
 	if provider == "deepseek" and use_thinking:
 		model = "deepseek-reasoner"
@@ -68,39 +68,39 @@ func post_message(messages: Array[Dictionary]):
 		"tool_choice": "none",
 	}
 	
-	# 注意：enable_thinking 参数并非所有提供商都支持
-	# 豆包等提供商的推理模型会自动返回 reasoning_content，无需额外参数
+	# Note: enable_thinking parameter is not supported by all providers
+	# Reasoning models from providers like Doubao automatically return reasoning_content without extra parameters
 	
 	var request_body = JSON.stringify(request_data)
 	
 	if not http_request.request_completed.is_connected(_http_request_completed):
 		http_request.request_completed.connect(_http_request_completed)
 
-	# 构建完整URL
+	# Construct full URL
 	var url = api_base
-	# 移除末尾的斜杠
+	# Remove trailing slash
 	if url.ends_with("/"):
 		url = url.substr(0, url.length() - 1)
 	
-	# 检查是否已经包含完整路径
+	# Check if full path is already included
 	if url.ends_with("/chat/completions"):
-		# 已经是完整路径，不需要添加
+		# Already full path, no need to add
 		pass
 	elif url.ends_with("/v3"):
-		# 豆包等使用 v3，只添加 /chat/completions
+		# Doubao and others use v3, only add /chat/completions
 		url += "/chat/completions"
 	elif url.ends_with("/v1"):
-		# 标准 OpenAI，只添加 /chat/completions
+		# Standard OpenAI, only add /chat/completions
 		url += "/chat/completions"
 	else:
-		# 默认添加完整的 /v1/chat/completions
+		# Default to adding full /v1/chat/completions
 		url += "/v1/chat/completions"
 	
-	# 发送POST请求
+	# Send POST request
 	var err = http_request.request(url, headers, HTTPClient.METHOD_POST, request_body)
 	generatting = true
 	if err != OK:
-		push_error("请求发送失败: " + str(err))
+		push_error("Request failed: " + str(err))
 		return
 
 func _http_request_completed(_result, _response_code, _headers, body: PackedByteArray):
@@ -108,7 +108,7 @@ func _http_request_completed(_result, _response_code, _headers, body: PackedByte
 	var json = JSON.new()
 	var err = json.parse(body.get_string_from_utf8())
 	if err != OK:
-		push_error("JSON解析错误: " + json.get_error_message())
+		push_error("JSON parse error: " + json.get_error_message())
 		push_error(body.get_string_from_utf8())
 		return
 
@@ -118,26 +118,26 @@ func _http_request_completed(_result, _response_code, _headers, body: PackedByte
 		if choices.size() > 0:
 			var message_data = choices[0].get("message", {})
 			var content = message_data.get("content", "")
-			# 支持 reasoning_content（如 SiliconFlow 等提供商）
+			# Support reasoning_content (e.g., SiliconFlow and other providers)
 			var think_msg = message_data.get("reasoning_content", "")
 			generate_finish.emit(content, think_msg)
 	else:
-		# 检查是否是错误响应
+		# Check if it is an error response
 		if data.has("error"):
 			var error_info = data["error"]
-			var error_msg = "API错误"
+			var error_msg = "API Error"
 			if error_info is Dictionary:
 				if error_info.has("message"):
 					error_msg = error_info["message"]
 				if error_info.has("type"):
-					error_msg += " (类型: " + str(error_info["type"]) + ")"
+					error_msg += " (Type: " + str(error_info["type"]) + ")"
 			push_error(error_msg)
-			print("完整错误信息: ", JSON.stringify(data))
+			print("Full error message: ", JSON.stringify(data))
 		else:
 			print(data)
-			push_error("无效的响应结构")
+			push_error("Invalid response structure")
 
-## 结束请求
+## Close/Cancel request
 func close():
 	if http_request:
 		http_request.cancel_request()

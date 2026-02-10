@@ -79,8 +79,8 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/ConfigModelTip"]
 layout_mode = 2
-text = "目前没有任何已经启用的模型，
-需要在设置中配置后才能使用"
+text = "No models currently enabled.
+Needs to be configured in settings before use"
 horizontal_alignment = 1
 
 [node name="ConfigModelButton" type="Button" parent="VBoxContainer/ConfigModelTip"]

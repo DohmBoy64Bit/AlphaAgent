@@ -12,8 +12,8 @@ func _process_custom_fx(char_fx):
 	var speed = char_fx.env.get("freq", 5.0)
 	var span = char_fx.env.get("span", 2.0)
 
-	# 修改：从右到左计算相位
-	# 使用文本总长度减去当前字符位置
+	# Modified: Calculate phase from right to left
+	# Subtract current character position from total text length
 	var total_chars = char_fx.range.y - char_fx.range.x
 	var right_to_left_pos = total_chars - char_fx.range.x
 
