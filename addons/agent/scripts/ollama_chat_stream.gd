@@ -2,55 +2,55 @@
 class_name OllamaChatStream
 extends Node
 
-## Ollama 流式聊天客户端
+## Ollama streaming chat client
 
-## API基础URL（默认本地Ollama）
+## API Base URL (default local Ollama)
 @export var api_base: String = "http://localhost:11434"
-## 模型名称
+## Model Name
 @export var model_name: String = "llama3:8b"
-## 是否使用思考模式（deepseek-r1等推理模型支持）
+## Whether to use thinking mode (supported by reasoning models like deepseek-r1)
 @export var use_thinking: bool = false
-## 温度值，越高输出越随机，默认为0.8
+## Temperature, higher values result in more random output, default is 0.8
 @export_range(0.0, 2.0, 0.1) var temperature: float = 0.8
-## 最大输出长度
+## Maximum output length
 @export var max_tokens: int = 4096
-## 是否输出调试日志
+## Whether to output debug logs
 @export var print_log: bool = false
-## 可以供模型调用的工具
+## Tools available for the model to call
 @export var tools: Array = []
 
-## 返回正文
+## Normal message signal
 signal message(msg: String)
-## 返回思考内容
+## Thinking content signal
 signal think(msg: String)
-## 返回结束
+## Generation finish signal
 signal generate_finish(finish_reason: String, total_tokens: float)
-## 使用工具
+## Use tool signal
 signal use_tool(tool_calls: Array[AgentModelUtils.ToolCallsInfo])
-## 正在返回使用工具请求
+## Returning tool use request signal
 signal response_use_tool
-## 失败
+## Error signal
 signal error(error_info: Dictionary)
 
 var tool_calls: Array[AgentModelUtils.ToolCallsInfo] = []
 
-## 发送请求的http客户端
+## HTTPClient for sending requests
 @onready var http_client: HTTPClient = HTTPClient.new()
 
 var generatting: bool = false
 
-## 发送请求
+## Send request
 func post_message(messages: Array[Dictionary]):
 	tool_calls = []
-	if print_log: print("Ollama 请求消息列表: ", messages)
+	if print_log: print("Ollama request message list: ", messages)
 
-	# 准备请求头
+	# Prepare request headers
 	var headers = [
 		"Accept: application/json",
 		"Content-Type: application/json"
 	]
 
-	# 准备请求体 - Ollama 格式
+	# Prepare request body - Ollama format
 	var request_data = {
 		"model": model_name,
 		"messages": messages,
@@ -61,24 +61,24 @@ func post_message(messages: Array[Dictionary]):
 		}
 	}
 
-	# 添加思考模式支持
+	# Add thinking mode support
 	if use_thinking:
 		request_data["think"] = true
 
-	# 添加工具支持
+	# Add tool support
 	if tools.size() > 0:
 		request_data["tools"] = tools
 
 	var request_body = JSON.stringify(request_data)
 
-	if print_log: print("Ollama 请求数据体: ", request_body)
+	if print_log: print("Ollama request body: ", request_body)
 
-	# 解析API URL
+	# Parse API URL
 	var url_parts = api_base.replace("https://", "").replace("http://", "").split("/", false, 1)
 	var host_and_port = url_parts[0]
 	var use_tls = api_base.begins_with("https://")
 
-	# 解析主机和端口
+	# Parse host and port
 	var host = host_and_port
 	var port = 443 if use_tls else 11434
 	if ":" in host_and_port:
@@ -88,19 +88,19 @@ func post_message(messages: Array[Dictionary]):
 			port = int(parts[1])
 
 	if print_log:
-		print("Ollama 连接主机: ", host)
-		print("Ollama 连接端口: ", port)
+		print("Ollama Connect Host: ", host)
+		print("Ollama Connect Port: ", port)
 
 	var connect_err = http_client.connect_to_host(host, port,
 												  TLSOptions.client() if use_tls else null)
 	if connect_err != OK:
 		error.emit({
-			"error_msg": "连接失败",
+			"error_msg": "Connection failed",
 			"data": connect_err
 		})
 		return
 
-	# 等待连接
+	# Wait for connection
 	while http_client.get_status() == HTTPClient.STATUS_CONNECTING or \
 		  http_client.get_status() == HTTPClient.STATUS_RESOLVING:
 		http_client.poll()
@@ -108,46 +108,46 @@ func post_message(messages: Array[Dictionary]):
 
 	if http_client.get_status() != HTTPClient.STATUS_CONNECTED:
 		error.emit({
-			"error_msg": "连接失败",
+			"error_msg": "Connection failed",
 			"data": http_client.get_status()
 		})
 		return
 
-	# 发送请求 - Ollama 使用 /api/chat 端点
+	# Send request - Ollama uses /api/chat endpoint
 	var path = "/api/chat"
 
-	# 如果 api_base 包含路径部分，需要处理
+	# If api_base contains path part, it needs to be handled
 	if url_parts.size() > 1 and url_parts[1] != "":
 		var base_path = "/" + url_parts[1]
 		if base_path.ends_with("/"):
 			base_path = base_path.substr(0, base_path.length() - 1)
 
-		# 如果 base_path 已经包含 /api，则只添加 /chat
+		# If base_path already contains /api, only add /chat
 		if base_path.ends_with("/api"):
 			path = base_path + "/chat"
 		elif base_path == "/api/chat":
-			# 已经是完整路径
+			# Already full path
 			path = base_path
 		else:
-			# 否则添加完整的 /api/chat
+			# Otherwise add full /api/chat
 			path = base_path + "/api/chat"
 
 	if print_log:
-		print("Ollama 请求主机: ", host)
-		print("Ollama 请求路径: ", path)
-		print("Ollama 请求模型: ", model_name)
+		print("Ollama Request Host: ", host)
+		print("Ollama Request Path: ", path)
+		print("Ollama Request Model: ", model_name)
 
 	var err = http_client.request(HTTPClient.METHOD_POST, path, headers, request_body)
 	if err != OK:
 		error.emit({
-			"error_msg": "请求失败",
+			"error_msg": "Request failed",
 			"data": err
 		})
 		return
 
 	generatting = true
 
-	# 等待响应头
+	# Wait for response headers
 	while http_client.get_status() == HTTPClient.STATUS_REQUESTING:
 		http_client.poll()
 		await get_tree().process_frame
@@ -155,13 +155,13 @@ func post_message(messages: Array[Dictionary]):
 	if http_client.get_status() != HTTPClient.STATUS_BODY and \
 	   http_client.get_status() != HTTPClient.STATUS_CONNECTED:
 		error.emit({
-			"error_msg": "响应失败",
+			"error_msg": "Response failed",
 			"data": http_client.get_status()
 		})
 		generatting = false
 		return
 
-	# 检查响应码
+	# Check response code
 	if http_client.get_response_code() != 200:
 		var body_chunks = PackedByteArray()
 		while http_client.get_status() == HTTPClient.STATUS_BODY:
@@ -173,13 +173,13 @@ func post_message(messages: Array[Dictionary]):
 
 		var error_body = body_chunks.get_string_from_utf8()
 		error.emit({
-			"error_msg": "HTTP错误: " + str(http_client.get_response_code()),
+			"error_msg": "HTTP Error: " + str(http_client.get_response_code()),
 			"data": error_body
 		})
 		generatting = false
 		return
 
-	# 读取流式响应
+	# Read streaming response
 	var buffer = PackedByteArray()
 	while http_client.get_status() == HTTPClient.STATUS_BODY:
 		http_client.poll()
@@ -191,7 +191,7 @@ func post_message(messages: Array[Dictionary]):
 
 	generatting = false
 
-## 处理流式响应缓冲区
+## Process streaming response buffer
 func _process_buffer(buffer: PackedByteArray):
 	var text = buffer.get_string_from_utf8()
 	var lines = text.split("\n")
@@ -199,28 +199,28 @@ func _process_buffer(buffer: PackedByteArray):
 	for i in range(lines.size() - 1):
 		var line = lines[i].strip_edges()
 
-		# Ollama 直接返回 JSON，不需要 "data: " 前缀
+		# Ollama returns JSON directly, no "data: " prefix needed
 		if line.is_empty() or not line.begins_with("{"):
 			continue
 
-		# 验证 JSON 是否完整
+		# Validate JSON completeness
 		if not _is_valid_json_string(line):
 			if print_log:
-				print("Ollama 跳过不完整的JSON: ", line.substr(0, 50))
+				print("Ollama skip incomplete JSON: ", line.substr(0, 50))
 			continue
 
 		var json = JSON.parse_string(line)
 		if json != null and json is Dictionary:
 			_process_chunk(json)
 		elif print_log:
-			print("Ollama JSON解析失败: ", line.substr(0, 100))
+			print("Ollama JSON parse failed: ", line.substr(0, 100))
 
-	# 保留最后一行（可能不完整）
+	# Retain the last line (might be incomplete)
 	if lines.size() > 0:
 		buffer.clear()
 		buffer.append_array(lines[-1].to_utf8_buffer())
 
-## 简单验证 JSON 字符串是否完整
+## Simple JSON string validation
 func _is_valid_json_string(json_str: String) -> bool:
 	if json_str.is_empty():
 		return false
@@ -259,23 +259,23 @@ func _is_valid_json_string(json_str: String) -> bool:
 
 	return brace_count == 0 and bracket_count == 0 and not in_string
 
-## 处理 Ollama 格式的数据块
+## Process Ollama format data chunk
 func _process_chunk(data: Dictionary):
-	# Ollama 响应格式:
+	# Ollama response format:
 	# {
 	#   "model": "llama3:8b",
 	#   "created_at": "2023-12-12T14:13:43.416799Z",
 	#   "message": {
 	#     "role": "assistant",
 	#     "content": "Hello! How are you today?",
-	#     "tool_calls": [...]  // 可选：工具调用
+	#     "tool_calls": [...]  // Optional: Tool calls
 	#   },
 	#   "done": false
 	# }
 
 	if data.has("error"):
 		error.emit({
-			"error_msg": "Ollama错误",
+			"error_msg": "Ollama error",
 			"data": data["error"]
 		})
 		return
@@ -283,21 +283,21 @@ func _process_chunk(data: Dictionary):
 	if data.has("message"):
 		var msg = data["message"]
 
-		# 处理思考内容（deepseek-r1 等推理模型）
+		# Handle thinking content (reasoning models like deepseek-r1)
 		if msg.has("thinking") and msg["thinking"] != null and msg["thinking"] != "":
 			think.emit(msg["thinking"])
 
-		# 处理内容
+		# Handle content
 		if msg.has("content") and msg["content"] != null and msg["content"] != "":
 			message.emit(msg["content"])
 
-		# 处理工具调用
+		# Handle tool calls
 		if msg.has("tool_calls"):
 			_process_tool_calls(msg["tool_calls"])
 
-	# 检查是否完成
+	# Check if finished
 	if data.get("done", false):
-		# 如果有工具调用，发出信号
+		# Emit signal if there are tool calls
 		if tool_calls.size() > 0:
 			use_tool.emit(tool_calls)
 
@@ -308,11 +308,11 @@ func _process_chunk(data: Dictionary):
 			total_tokens += float(data["eval_count"])
 
 		if print_log:
-			print("Ollama 生成完成，总tokens: ", total_tokens)
+			print("Ollama generation finished, total tokens: ", total_tokens)
 
 		generate_finish.emit("stop", total_tokens)
 
-## 处理工具调用
+## Handle tool calls
 func _process_tool_calls(tool_calls_data: Array):
 	if tool_calls_data.is_empty():
 		return
@@ -336,7 +336,7 @@ func _process_tool_calls(tool_calls_data: Array):
 			if func_data.has("name"):
 				tool_call.function.name = func_data["name"]
 			if func_data.has("arguments"):
-				# Ollama 可能返回字符串或字典
+				# Ollama might return string or dictionary
 				if func_data["arguments"] is String:
 					tool_call.function.arguments = func_data["arguments"]
 				else:
@@ -344,7 +344,7 @@ func _process_tool_calls(tool_calls_data: Array):
 
 		tool_calls.append(tool_call)
 
-## 关闭连接
+## Close connection
 func close():
 	if http_client:
 		http_client.close()

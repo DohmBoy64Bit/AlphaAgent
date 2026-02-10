@@ -78,7 +78,7 @@ func post_message(messages: Array[Dictionary]):
 
 	if print_log: print("Request body: ", request_body)
 
-	# 解析API URL
+	# Parse API URL
 	var url_parts = api_base.replace("https://", "").replace("http://", "").split("/", false, 1)
 	var host = url_parts[0]
 	var use_tls = api_base.begins_with("https://")
@@ -87,12 +87,12 @@ func post_message(messages: Array[Dictionary]):
 												  TLSOptions.client() if use_tls else null)
 	if connect_err != OK:
 		error.emit({
-			"error_msg": "连接失败",
+			"error_msg": "Connection failed",
 			"data": connect_err
 		})
 		return
 
-	# 等待连接
+	# Wait for connection
 	while http_client.get_status() == HTTPClient.STATUS_CONNECTING or \
 		  http_client.get_status() == HTTPClient.STATUS_RESOLVING:
 		http_client.poll()
@@ -100,50 +100,50 @@ func post_message(messages: Array[Dictionary]):
 
 	if http_client.get_status() != HTTPClient.STATUS_CONNECTED:
 		error.emit({
-			"error_msg": "连接失败",
+			"error_msg": "Connection failed",
 			"data": http_client.get_status()
 		})
 		return
 
-	# 发送请求
+	# Send request
 	var path = "/v1/chat/completions"
 	if url_parts.size() > 1 and url_parts[1] != "":
-		# 如果API base包含路径，则拼接路径
+		# If API base contains path, concatenate path
 		var base_path = "/" + url_parts[1]
-		# 移除末尾的斜杠
+		# Remove trailing slash
 		if base_path.ends_with("/"):
 			base_path = base_path.substr(0, base_path.length() - 1)
 
-		# 检查路径情况 - 按照优先级从具体到一般
+		# Check path condition - from specific to general
 		if base_path.ends_with("/chat/completions"):
-			# 已经是完整路径（如豆包：/api/v3/chat/completions）
+			# Already full path (e.g., Doubao: /api/v3/chat/completions)
 			path = base_path
 		elif base_path.ends_with("/v3"):
-			# 豆包等使用 v3，只添加 /chat/completions
+			# Doubao and others use v3, only add /chat/completions
 			path = base_path + "/chat/completions"
 		elif base_path.ends_with("/v1"):
-			# 标准 OpenAI，只添加 /chat/completions
+			# Standard OpenAI, only add /chat/completions
 			path = base_path + "/chat/completions"
 		else:
-			# 默认添加完整的 /v1/chat/completions
+			# Default to adding full /v1/chat/completions
 			path = base_path + "/v1/chat/completions"
 
 	if print_log:
-		print("请求主机: ", host)
-		print("请求路径: ", path)
-		print("请求模型: ", model_name)
+		print("Request Host: ", host)
+		print("Request Path: ", path)
+		print("Request Model: ", model_name)
 
 	var err = http_client.request(HTTPClient.METHOD_POST, path, headers, request_body)
 	if err != OK:
 		error.emit({
-			"error_msg": "请求失败",
+			"error_msg": "Request failed",
 			"data": err
 		})
 		return
 
 	generatting = true
 
-	# 等待响应
+	# Wait for response
 	while http_client.get_status() == HTTPClient.STATUS_REQUESTING:
 		http_client.poll()
 		await get_tree().process_frame
@@ -151,13 +151,13 @@ func post_message(messages: Array[Dictionary]):
 	if http_client.get_status() != HTTPClient.STATUS_BODY and \
 	   http_client.get_status() != HTTPClient.STATUS_CONNECTED:
 		error.emit({
-			"error_msg": "响应失败",
+			"error_msg": "Response failed",
 			"data": http_client.get_status()
 		})
 		generatting = false
 		return
 
-	# 检查响应码
+	# Check response code
 	if http_client.get_response_code() != 200:
 		var body_chunks = PackedByteArray()
 		while http_client.get_status() == HTTPClient.STATUS_BODY:
@@ -169,13 +169,13 @@ func post_message(messages: Array[Dictionary]):
 
 		var error_body = body_chunks.get_string_from_utf8()
 		error.emit({
-			"error_msg": "HTTP错误: " + str(http_client.get_response_code()),
+			"error_msg": "HTTP Error: " + str(http_client.get_response_code()),
 			"data": error_body
 		})
 		generatting = false
 		return
 
-	# 读取流式响应
+	# Read streaming response
 	var buffer = PackedByteArray()
 	while http_client.get_status() == HTTPClient.STATUS_BODY:
 		http_client.poll()
@@ -187,7 +187,7 @@ func post_message(messages: Array[Dictionary]):
 
 	generatting = false
 
-## 处理流式响应缓冲区
+## Process streaming response buffer
 func _process_buffer(buffer: PackedByteArray):
 	var text = buffer.get_string_from_utf8()
 	var lines = text.split("\n")
@@ -195,50 +195,50 @@ func _process_buffer(buffer: PackedByteArray):
 	for i in range(lines.size() - 1):
 		var line = lines[i].strip_edges()
 
-		# 处理 [DONE] 标记
+		# Handle [DONE] marker
 		if line == "[DONE]" or line == "data: [DONE]":
 			continue
 
 		var data_str = ""
 
-		# 检查是否有 "data: " 前缀（标准 OpenAI 格式）
+		# Check for "data: " prefix (standard OpenAI format)
 		if line.begins_with("data: "):
 			data_str = line.substr(6).strip_edges()
-		# 如果没有前缀，直接尝试解析（豆包等格式）
+		# Try parsing without prefix (Doubao and other formats)
 		elif line.begins_with("{"):
 			data_str = line
 		else:
-			# 跳过空行或其他无效行
+			# Skip empty or invalid lines
 			continue
 
-		# 跳过空行或不完整的数据
+		# Skip empty or incomplete data
 		if data_str.is_empty():
 			continue
 
-		# 必须以 { 开头（确保是完整的 JSON 对象）
+		# Must start with { (ensure complete JSON object)
 		if not data_str.begins_with("{"):
 			if print_log and data_str.length() > 0:
-				print("跳过非JSON数据: ", data_str.substr(0, 50))
+				print("Skip non-JSON data: ", data_str.substr(0, 50))
 			continue
 
-		# 验证 JSON 是否完整（简单检查括号平衡）
+		# Validate JSON completeness (simple bracket balance check)
 		if not _is_valid_json_string(data_str):
 			if print_log:
-				print("跳过不完整的JSON: ", data_str.substr(0, 50))
+				print("Skip incomplete JSON: ", data_str.substr(0, 50))
 			continue
 
 		var json = JSON.parse_string(data_str)
 		if json != null and json is Dictionary:
 			_process_chunk(json)
 		elif print_log:
-			print("JSON解析失败或格式错误: ", data_str.substr(0, 100))
+			print("JSON parse failed or format error: ", data_str.substr(0, 100))
 
-	# 保留最后一行（可能不完整）
+	# Retain the last line (might be incomplete)
 	if lines.size() > 0:
 		buffer.clear()
 		buffer.append_array(lines[-1].to_utf8_buffer())
 
-## 简单验证 JSON 字符串是否完整
+## Simple JSON string validation
 func _is_valid_json_string(json_str: String) -> bool:
 	if json_str.is_empty():
 		return false
@@ -277,7 +277,7 @@ func _is_valid_json_string(json_str: String) -> bool:
 
 	return brace_count == 0 and bracket_count == 0 and not in_string
 
-## 处理单个数据块
+## Process data chunk
 func _process_chunk(data: Dictionary):
 	if not data.has("choices"):
 		return
@@ -290,19 +290,19 @@ func _process_chunk(data: Dictionary):
 	var delta = choice.get("delta", {})
 	var finish_reason = choice.get("finish_reason", null)
 
-	# 处理思考内容（支持 reasoning_content 的提供商，如 SiliconFlow）
+	# Handle thinking content (supporting providers like SiliconFlow)
 	if delta.has("reasoning_content") and delta["reasoning_content"] != null:
 		think.emit(delta["reasoning_content"])
 
-	# 处理普通消息
+	# Handle normal messages
 	if delta.has("content") and delta["content"] != null:
 		message.emit(delta["content"])
 
-	# 处理工具调用
+	# Handle tool calls
 	if delta.has("tool_calls"):
 		_process_tool_calls(delta["tool_calls"])
 
-	# 处理结束
+	# Handle termination
 	if finish_reason != null:
 		if finish_reason == "tool_calls":
 			use_tool.emit(tool_calls)
@@ -313,14 +313,14 @@ func _process_chunk(data: Dictionary):
 
 		generate_finish.emit(finish_reason, total_tokens)
 
-## 处理工具调用
+## Handle tool calls
 func _process_tool_calls(tool_calls_data: Array):
 	response_use_tool.emit()
 
 	for tool_call_data in tool_calls_data:
 		var index = tool_call_data.get("index", 0)
 
-		# 确保有足够的tool_calls槽位
+		# Ensure enough tool_calls slots
 		while tool_calls.size() <= index:
 			tool_calls.append(AgentModelUtils.ToolCallsInfo.new())
 
@@ -339,7 +339,7 @@ func _process_tool_calls(tool_calls_data: Array):
 			if func_data.has("arguments"):
 				tool_call.function.arguments += func_data["arguments"]
 
-## 关闭连接
+## Close connection
 func close():
 	if http_client:
 		http_client.close()
