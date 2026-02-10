@@ -1,19 +1,16 @@
 # Requirements - AlphaAgent Project Translation
 
 ## Project Overview
-AlphaAgent is a Godot 4 AI Agent plugin. The goal is to translate the entire repository from Chinese (Simplified) to English.
+AlphaAgent is a Godot 4 AI Agent plugin. The goal is to perform a full, thorough translation of the entire repository from Chinese (Simplified) to English.
 
 ## Scope of Work
-The translation covers:
-- **Documentation**: All Markdown files in the root and `docs/` folder.
-- **In-code comments**: All comments in GDScript (`.gd`) files.
-- **UI Text**: 
-    - Hardcoded strings in GDScript files.
-    - Text properties (Label, Button, Tooltip, etc.) in Godot Scene files (`.tscn`).
-- **Configuration & Prompts**: 
-    - System prompts in Markdown files.
-    - Default configuration and role prompts in script files.
+The translation covers **all Chinese (Simplified) text** in the repository, including:
+- **Documentation**: All Markdown (.md) files, READMEs, guides, developer notes, and embedded documentation inside scripts or resources.
+- **In-code comments**: All comments (including multi-line) in GDScript (`.gd`) files.
+- **UI Text**: Hardcoded strings, labels, tooltips, menu items, plugin names, panel titles, and editor descriptions.
+- **Configuration & Prompts**: System prompts and configuration files containing human-readable text.
 - **Tool Metadata**: Descriptions, group names, and parameter descriptions for the AI tools.
+- **Examples & Tutorials**: Any usage instructions or example code provided in the repo.
 
 ## Implementation Details
 
@@ -22,7 +19,7 @@ The translation covers:
 - `CHANGELOG.md`
 - `TODOLIST.md`
 - `docs/tools.md`
-- `addons/agent/prompt/system_zh.md` (should probably be renamed to `system_en.md` or just updated).
+- `addons/agent/prompt/system_zh.md` (Update/Translate content)
 
 ### 2. GDScript Files (`.gd`)
 - `addons/agent/agent.gd`
@@ -51,11 +48,22 @@ The translation covers:
 - `addons/agent/ui/models/supplier_item.tscn`
 
 ## Guidelines
-- **Technical Accuracy**: Ensure Godot-specific terms (e.g., "AutoLoad", "Scene Tree", "Forward+") are translated correctly.
-- **Consistency**: Use consistent terminology across documentation, UI, and tool descriptions.
-- **Preserve Behavior**: Do not modify logic, variable names (unless they are part of a localized dictionary that doesn't affect internal logic), or file structures.
-- **Regex Verification**: Use grep/ripgrep to ensure no Chinese characters remain in the codebase after translation.
+- **Technical Accuracy**: Prioritize developer intent over literal translation. Use standard Godot terminology (e.g., "Node", "Scene", "Signal", "Inspector", "AutoLoad").
+- **Consistency**: Maintain uniform terminology across all files.
+- **Preserve Behavior**: Do NOT modify code logic or variable names unless absolutely necessary for English UI compatibility.
+- **Formatting & Encoding**: Keep existing formatting, indentation, file structure, encoding, and line endings unchanged.
+- **Ambiguity**: Choose the most likely technical interpretation and mark any uncertainties for the translation report.
+- **Regex Verification**: Use `[\u4e00-\u9fa5]` to ensure no Chinese characters remain.
 
-## Verification
-- Run a grep search for `[\u4e00-\u9fa5]` to confirm complete translation.
-- Ensure the Godot project still opens and the plugin functions (if a Godot environment were available, but here we focus on text replacement).
+## Work Process
+- **Incremental approach**: Work file-by-file, grouping changes logically by folder (e.g., `/addons/`, `/docs/`, root).
+- **Progress tracking**: Provide a brief summary after completing each major section.
+
+## Verification & Output
+- **Full translation**: Return files in their original locations and formats.
+- **Final Translation Report**:
+    - List of all files translated.
+    - Summary of major terminology choices.
+    - Any ambiguities or assumptions made.
+    - Any text that could not be translated confidently and why.
+- **Technical Check**: Ensure the plugin remains functional and matches existing coding styles.
