@@ -44,14 +44,14 @@ Create a detailed implementation plan based on `.zenflow/tasks/translate-3dc8/sp
 2. Each task should reference relevant contracts and include verification steps
 3. Replace the Implementation step below with the planned tasks
 
-### [ ] Phase 1: Documentation and Prompts
+### [x] Phase 1: Documentation and Prompts
 <!-- chat-id: 6481df14-5dee-4f06-8606-9f43c8d8111d -->
 - [x] Translate `README.md`
 - [x] Translate `CHANGELOG.md`
 - [x] Translate `TODOLIST.md`
-- [ ] Translate `docs/tools.md`
-- [ ] Translate `addons/agent/prompt/system_zh.md`
-- [ ] Translate `addons/agent/config.tres`
+- [x] Translate `docs/tools.md`
+- [x] Translate `addons/agent/prompt/system_zh.md`
+- [x] Translate `addons/agent/config.tres`
 
 ### [ ] Phase 2: Core Configuration and Tools
 - [ ] Translate `addons/agent/plugin.cfg`
